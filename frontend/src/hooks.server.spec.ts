@@ -43,7 +43,10 @@ describe('handle', () => {
 		['http://localhost//', '/'],
 		['https://www.picko.world/pl', 'https://picko.world/pl'],
 		['https://www.picko.world/', 'https://picko.world/'],
-		['https://www.picko.world/pl/?utm_source=x', 'https://picko.world/pl?utm_source=x']
+		['https://www.picko.world/pl/?utm_source=x', 'https://picko.world/pl?utm_source=x'],
+		['http://localhost/guides/work', '/en/secret-santa-at-work'],
+		['http://localhost/guides/family/?ref=x', '/en/family-secret-santa?ref=x'],
+		['https://www.picko.world/guides/remote', 'https://picko.world/en/virtual-secret-santa']
 	])('redirects %s to %s', async (url, location) => {
 		const response = await handle({
 			event: pageEvent(url),
