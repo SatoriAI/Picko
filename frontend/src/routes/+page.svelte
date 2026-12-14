@@ -6,6 +6,7 @@
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { localizedPage } from '$lib/seo';
 	import { GUIDE_IDS } from '$lib/guides';
+	import caveatLatin from '@fontsource/caveat/files/caveat-latin-600-normal.woff2?url';
 	import { ApiError, fetchJson } from '$lib/api/client';
 	import {
 		PageLayout,
@@ -121,6 +122,14 @@
 
 	// Search engines get one URL per language for the homepage; `/` redirects visitors to theirs.
 	const structuredData = [
+		// Google takes the site name it shows in results from this; without it a new domain shows as "picko.world".
+		{
+			'@context': 'https://schema.org',
+			'@type': 'WebSite',
+			name: m.app_name(),
+			alternateName: page.url.host,
+			url: `${page.url.origin}/`
+		},
 		{
 			'@context': 'https://schema.org',
 			'@type': 'WebApplication',
@@ -131,7 +140,7 @@
 			applicationCategory: 'LifestyleApplication',
 			operatingSystem: 'Any',
 			isAccessibleForFree: true,
-			offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+			offers: { '@type': 'Offer', price: '0', priceCurrency: getLocale() === 'pl' ? 'PLN' : 'USD' }
 		}
 	];
 
@@ -153,6 +162,12 @@
 </script>
 
 <SeoHead route="/" title={m.seo_title()} description={m.seo_description()} {structuredData} />
+
+<svelte:head>
+	<!-- The name slips in the hero are set in Caveat; found only through the CSS, it arrived after first paint and moved
+	     the whole drawing (Lighthouse CLS 0.083 on /pl). -->
+	<link rel="preload" href={caveatLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+</svelte:head>
 
 <PageLayout>
 	<!-- Hero: the pitch on the left, a draw you can play with on the right. -->

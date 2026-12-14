@@ -21,7 +21,7 @@
 	const canonical = $derived(localizedPage(page.url.origin, route, locale));
 	// Bump OG_IMAGE_VERSION whenever brand/render.sh redraws the images: Facebook, Slack and Messenger cache a preview by
 	// its URL, so without a new one they keep showing the old picture.
-	const OG_IMAGE_VERSION = 2;
+	const OG_IMAGE_VERSION = 3;
 	const ogImage = $derived(
 		new URL(`/og-${locale}.png?v=${OG_IMAGE_VERSION}`, page.url.origin).href
 	);
