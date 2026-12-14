@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
 	The link preview (og:image) for the homepage, one per language: open with ?lang=pl or ?lang=en.
-	Rendered to static/og-pl.png and static/og-en.png by render.sh, which serves it over http so the fonts load. The words follow the homepage hero in
-	messages/*.json; change them together.
+	Rendered to static/og-pl.png and static/og-en.png by render.sh, which serves it over http so the fonts and the
+	words load. The words are the homepage hero's, read from messages/*.json.
 -->
 <html>
 	<head>
@@ -241,33 +241,46 @@
 		</div>
 
 		<script>
-			const words = {
-				pl: {
-					kicker: 'losowanie mikołajkowe bez karteczek w czapce',
-					start: 'Wrzuć imiona',
-					em: 'do kapelusza',
-					fine: 'Za darmo i bez zakładania konta.',
-					names: ['Ania', 'Tomek', 'Babcia Zosia', 'Kuba', 'Marta', 'Wujek Staszek'],
-					buys: 'kupuje prezent dla'
-				},
-				en: {
-					kicker: 'Secret Santa, minus the paper scraps',
-					start: 'Put the names',
-					em: 'in the hat',
-					fine: 'Free, no account needed.',
-					names: ['Ann', 'Tom', 'Grandma Rose', 'Jake', 'Martha', 'Uncle Stan'],
-					buys: 'is buying for'
-				}
-			};
-			const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'pl';
-			const w = words[lang];
-			document.documentElement.lang = lang;
-			for (const id of ['kicker', 'start', 'em', 'fine', 'buys']) {
-				document.getElementById(id).textContent = w[id];
-			}
-			w.names.forEach((name, i) => (document.getElementById(`n${i}`).textContent = name));
-			document.getElementById('giver').textContent = w.names[0];
-			document.getElementById('receiver').textContent = w.names[2];
+			// The words come from the site's own messages, so the preview says what the homepage says. render.sh checks
+			// for data-ready="ready" before it keeps a screenshot: set only once the words are in and every font loaded.
+			(async () => {
+				const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'pl';
+				document.documentElement.lang = lang;
+				const m = await (await fetch(`../messages/${lang}.json`)).json();
+				const names = m.hero_demo_names.split(',');
+				const text = {
+					kicker: m.hero_kicker,
+					start: m.hero_title_start,
+					em: m.hero_title_em,
+					fine: m.hero_fine_print,
+					buys: m.hero_demo_buys_for,
+					giver: names[0],
+					receiver: names[2]
+				};
+				for (const [id, value] of Object.entries(text))
+					document.getElementById(id).textContent = value;
+				names
+					.slice(0, 6)
+					.forEach((name, i) => (document.getElementById(`n${i}`).textContent = name));
+
+				await document.fonts.ready;
+				const sample = lang === 'pl' ? 'ąćęłńóśźż' : 'Aa';
+				const fonts = [
+					'600 86px "Fraunces Variable"',
+					'italic 500 86px "Fraunces Variable"',
+					'600 38px Caveat',
+					'400 24px "Outfit Variable"'
+				];
+				// load() resolves with the faces it found; an empty list means none was declared or reachable, which check()
+				// would wrongly report as fine.
+				const faces = await Promise.all(fonts.map((f) => document.fonts.load(f, sample)));
+				const loaded = faces.every(
+					(found) => found.length > 0 && found.every((face) => face.status === 'loaded')
+				);
+				document.body.dataset.ready = loaded ? 'ready' : 'fonts-missing';
+			})().catch((err) => {
+				document.body.dataset.ready = `error: ${err}`;
+			});
 		</script>
 	</body>
 </html>

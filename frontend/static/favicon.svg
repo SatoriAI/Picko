@@ -1,12 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 	<!-- The box from the reveal page, simplified to read at 16px: cranberry paper, kraft ribbon, a bow on top.
 	     Source for favicon-96x96.png, apple-touch-icon.png and favicon.ico: see frontend/brand/render.sh. -->
-	<g stroke="#2b2521" stroke-width="3" stroke-linejoin="round">
+	<style>
+		/* On a dark tab strip the ink outline would vanish; draw it in paper there. The PNGs are rendered light. */
+		@media (prefers-color-scheme: dark) {
+			.edge {
+				stroke: #f6f0e4;
+			}
+		}
+	</style>
+	<g class="edge" stroke="#2b2521" stroke-width="3" stroke-linejoin="round">
 		<path d="M32 19 C 24 6, 10 8, 14 17 C 16 21, 26 21, 32 19 Z" fill="#e3c596" />
 		<path d="M32 19 C 40 6, 54 8, 50 17 C 48 21, 38 21, 32 19 Z" fill="#e3c596" />
 		<rect x="7" y="20" width="50" height="38" rx="5" fill="#b3262f" />
 	</g>
 	<rect x="27.5" y="21.5" width="9" height="35" fill="#e3c596" />
 	<rect x="8.5" y="34.5" width="47" height="9" fill="#e3c596" />
-	<circle cx="32" cy="19.5" r="4.5" fill="#c49a5e" stroke="#2b2521" stroke-width="2.5" />
+	<circle class="edge" cx="32" cy="19.5" r="4.5" fill="#c49a5e" stroke="#2b2521" stroke-width="2.5" />
 </svg>
