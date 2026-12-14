@@ -1,7 +1,7 @@
 import type { Handle } from '@sveltejs/kit';
 import { paraglideMiddleware } from '$lib/paraglide/server';
 import { baseLocale, extractLocaleFromUrl } from '$lib/paraglide/runtime';
-import { isGuideId } from '$lib/guides/paths';
+import { GUIDE_IDS, guideRoute } from '$lib/guides/paths';
 import { localizedPage } from '$lib/seo';
 
 const handleParaglide: Handle = ({ event, resolve }) =>
@@ -31,10 +31,11 @@ export const handle: Handle = async (input) => {
 	canonical.pathname = canonical.pathname.replace(/\/+$/, '') || '/';
 	// A guide's app route (`/guides/work`) is what its localized addresses are rerouted to, so it answers too, as an
 	// unlisted duplicate. Send it to the x-default address: a permanent redirect must not depend on the language.
-	const guideId = canonical.pathname.match(/^\/guides\/([^/]+)$/)?.[1];
-	if (guideId && isGuideId(guideId)) {
-		const guide = new URL(localizedPage(canonical.origin, `/guides/${guideId}`, baseLocale));
-		canonical.pathname = guide.pathname;
+	const guideId = GUIDE_IDS.find((id) => guideRoute(id) === canonical.pathname);
+	if (guideId) {
+		canonical.pathname = new URL(
+			localizedPage(canonical.origin, guideRoute(guideId), baseLocale)
+		).pathname;
 	}
 	if (isPageLoad && canonical.href !== event.url.href) {
 		// Relative when only the path changes, so that redirect never depends on the proxy reporting the right scheme.
