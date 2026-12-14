@@ -32,6 +32,7 @@ export interface AssignmentInfo {
  */
 export interface MyStatusData {
 	participant_name: string;
+	has_email: boolean;
 	event: {
 		id: number;
 		view_token: string;

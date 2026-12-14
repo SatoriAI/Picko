@@ -84,7 +84,7 @@
 		errors = {};
 
 		try {
-			const created = await fetchJson<{ id: number; registration_token: string }>('/api/event', {
+			const created = await fetchJson<{ view_token: string }>('/api/event', {
 				method: 'POST',
 				body: JSON.stringify({
 					name: eventName.trim(),
@@ -95,8 +95,8 @@
 				})
 			});
 
-			// Redirect to registration page so the creator can join as participant
-			await goto(resolve(`/register/${created.registration_token}`));
+			// The organizer starts on the event page: it holds the invite link, and from there they can join too.
+			await goto(resolve(`/event/${created.view_token}`), { state: { created: true } });
 		} catch (err) {
 			console.error('Create event request failed', err);
 			errors = { form: m.validation_error() };

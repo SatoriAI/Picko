@@ -5,7 +5,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** The homepage just created this event and sent its organizer to the event page. */
+			created?: boolean;
+		}
 		// interface Platform {}
 	}
 }

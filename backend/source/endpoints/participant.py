@@ -34,6 +34,8 @@ class AssignmentInfo(BaseModel):
 
 class MyStatusResponse(BaseModel):
     participant_name: str
+    # Whether the assignment will also arrive by email; the address itself stays off this page.
+    has_email: bool
     event: EventInfo
     assignment: AssignmentInfo | None  # None if draw hasn't happened yet
 
@@ -75,6 +77,7 @@ async def get(access_token: str, session: AsyncSession = Depends(get_session)) -
 
     return MyStatusResponse(
         participant_name=participant.name,
+        has_email=bool(participant.email and participant.email.strip()),
         event=EventInfo(
             id=event.id,
             view_token=event.view_token,

@@ -22,6 +22,8 @@ export { default as Chip } from './Chip.svelte';
 export { default as ThemeToggle } from './ThemeToggle.svelte';
 export { default as LanguageSwitcher } from './LanguageSwitcher.svelte';
 export { default as CopyButton } from './CopyButton.svelte';
+export { default as ShareButton } from './ShareButton.svelte';
+export { default as LocalDateTime } from './LocalDateTime.svelte';
 export { default as ActionLink } from './ActionLink.svelte';
 export { default as GuideCards } from './GuideCards.svelte';
 

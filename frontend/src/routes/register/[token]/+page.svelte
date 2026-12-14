@@ -15,7 +15,8 @@
 		FormLabel,
 		FormError,
 		Button,
-		Chip
+		Chip,
+		LocalDateTime
 	} from '$lib/components';
 	import type { RegistrationEventData } from '$lib/types';
 
@@ -167,7 +168,7 @@
 							<span>⏰</span>
 							<span>
 								{m.deadline_label()}:
-								<strong>{formatDateLong(event.registrationDeadline, getLocale())}</strong>
+								<strong><LocalDateTime value={event.registrationDeadline} /></strong>
 							</span>
 						</div>
 						<div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
