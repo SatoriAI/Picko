@@ -17,7 +17,7 @@
 {/if}
 
 <div
-	class="flex min-h-screen flex-col bg-gradient-to-br from-amber-50 via-blue-50 to-orange-50 text-slate-800 transition-colors duration-300 dark:bg-none dark:bg-slate-900 dark:text-slate-100"
+	class="paper-grain flex min-h-screen flex-col bg-paper text-slate-800 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100"
 	class:christmas-theme={CHRISTMAS_THEME}
 >
 	<Header />

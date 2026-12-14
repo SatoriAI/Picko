@@ -11,9 +11,7 @@
 		PageLayout,
 		SeoHead,
 		GuideCards,
-		Card,
-		Badge,
-		StepCard,
+		NameSlips,
 		Input,
 		Select,
 		FormLabel,
@@ -43,7 +41,7 @@
 		{ value: 'EUR', label: 'EUR' }
 	];
 
-	// The form sits below "How Picko works", out of sight on a phone's first screen: bring it into view and put the
+	// The form sits below "How it works", out of sight on a phone's first screen: bring it into view and put the
 	// cursor in its first field, so the next keystroke names the event.
 	function startCreating() {
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -135,16 +133,10 @@
 		}
 	];
 
-	// Steps data - updated for new flow
 	const steps = [
-		{
-			step: 1,
-			title: () => m.step1_title(),
-			desc: () => m.step1_desc(),
-			color: 'emerald' as const
-		},
-		{ step: 2, title: () => m.step2_title(), desc: () => m.step2_desc(), color: 'amber' as const },
-		{ step: 3, title: () => m.step3_title(), desc: () => m.step3_desc(), color: 'rose' as const }
+		{ step: 1, title: () => m.step1_title(), desc: () => m.step1_desc() },
+		{ step: 2, title: () => m.step2_title(), desc: () => m.step2_desc() },
+		{ step: 3, title: () => m.step3_title(), desc: () => m.step3_desc() }
 	];
 
 	// Answered from what the backend does; change these when the draw or registration rules change.
@@ -156,193 +148,219 @@
 		{ id: 'results', question: () => m.faq_results_q(), answer: () => m.faq_results_a() },
 		{ id: 'late', question: () => m.faq_late_q(), answer: () => m.faq_late_a() }
 	];
-
-	// Badges data
-	const badges = [
-		{ icon: '✓', iconColor: 'text-emerald-500', message: () => m.badge_no_login() },
-		{ icon: '✓', iconColor: 'text-emerald-500', message: () => m.badge_free() },
-		{ icon: '🔒', iconColor: '', message: () => m.badge_private() }
-	];
 </script>
 
 <SeoHead route="/" title={m.seo_title()} description={m.seo_description()} {structuredData} />
 
 <PageLayout>
-	<!-- Hero Section -->
-	<section class="py-8 sm:py-12">
-		<div class="mx-auto max-w-3xl text-center">
+	<!-- Hero: the pitch on the left, a draw you can play with on the right. -->
+	<section
+		class="mx-auto grid max-w-5xl items-center gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-6"
+	>
+		<div>
+			<!-- The kicker sits inside the h1, so the heading search engines weigh most names what the page is for. -->
 			<h1
-				class="mb-4 text-4xl font-bold leading-tight tracking-tight text-slate-800 sm:text-5xl dark:text-white"
+				class="mb-6 font-display text-5xl leading-[1.02] font-semibold tracking-tight text-ink sm:text-6xl lg:text-7xl dark:text-white"
 			>
-				{m.tagline()}
+				<span
+					class="mb-3 block -rotate-2 font-hand text-2xl leading-normal font-semibold tracking-normal text-pine sm:text-3xl dark:text-emerald-400"
+				>
+					{m.hero_kicker()}
+				</span>
+				{m.hero_title_start()}
+				<em class="font-medium text-cranberry dark:text-rose-400">{m.hero_title_em()}</em>
 			</h1>
-			<p class="mx-auto mb-6 max-w-xl text-lg text-slate-500 dark:text-slate-400">
+			<p class="mb-8 max-w-lg text-lg leading-relaxed text-ink/75 dark:text-slate-300">
 				{m.hero_description()}
 			</p>
-			<div class="flex flex-wrap justify-center gap-2.5">
-				{#each badges as badge, i (i)}
-					<Badge icon={badge.icon} iconColor={badge.iconColor}>
-						{badge.message()}
-					</Badge>
-				{/each}
-			</div>
-			<div class="mx-auto mt-8 max-w-xs">
-				<Button size="lg" onclick={startCreating}>{m.hero_cta()}</Button>
+			<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+				<div class="sm:w-auto">
+					<Button variant="ink" size="lg" onclick={startCreating}>{m.hero_cta()}</Button>
+				</div>
+				<p class="max-w-56 text-sm leading-snug text-ink/60 dark:text-slate-400">
+					{m.hero_fine_print()}
+				</p>
 			</div>
 		</div>
+		<NameSlips />
 	</section>
 
-	<!-- Steps + Form Section -->
-	<section class="py-6">
-		<div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_420px] lg:items-start lg:gap-12">
-			<!-- Steps (vertical on left) -->
+	<!-- How it works, then the form itself, written out like a tag to fill in. -->
+	<section class="border-t-2 border-dashed border-ink/15 py-14 dark:border-slate-700">
+		<div class="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1fr_420px] lg:items-start lg:gap-16">
 			<div>
-				<h2
-					class="mb-6 text-xl font-bold tracking-tight text-slate-800 lg:text-2xl dark:text-white"
-				>
+				<h2 class="mb-8 font-display text-3xl font-semibold text-ink lg:text-4xl dark:text-white">
 					{m.how_it_works_title()}
 				</h2>
-				<div class="flex flex-col gap-4">
+				<ol class="flex flex-col">
 					{#each steps as s (s.step)}
-						<StepCard step={s.step} title={s.title()} description={s.desc()} color={s.color} />
+						<li
+							class="grid grid-cols-[3.5rem_1fr] gap-x-4 border-b border-ink/10 py-6 first:pt-0 last:border-b-0 dark:border-slate-700"
+						>
+							<span
+								class="font-display text-5xl leading-none font-medium text-cranberry italic dark:text-rose-400"
+								aria-hidden="true">{s.step}</span
+							>
+							<div>
+								<h3 class="mb-1.5 font-display text-xl font-semibold text-ink dark:text-white">
+									{s.title()}
+								</h3>
+								<p class="leading-relaxed text-ink/70 dark:text-slate-400">{s.desc()}</p>
+							</div>
+						</li>
 					{/each}
-				</div>
+				</ol>
 			</div>
 
-			<!-- Form Card (on right). scroll-mt keeps its top clear of the sticky header when the hero button scrolls here. -->
-			<Card id="create" class="scroll-mt-28">
-				<h2 class="mb-6 text-center text-xl font-semibold text-slate-800 dark:text-white">
-					{m.form_title()}
-				</h2>
-
-				<!-- Form-level error -->
-				{#if errors.form}
-					<div
-						class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-400"
-					>
-						{errors.form}
-					</div>
-				{/if}
-
-				<form
-					onsubmit={(e) => {
-						e.preventDefault();
-						handleSubmit();
-					}}
+			<!-- scroll-mt keeps the tag's string clear of the sticky header when the hero button scrolls here. -->
+			<div id="create" class="relative mt-6 scroll-mt-32 lg:mt-0">
+				<!-- The string the tag hangs from. -->
+				<span
+					class="absolute -top-6 left-1/2 h-10 w-0.5 -translate-x-1/2 bg-kraft"
+					aria-hidden="true"
+				></span>
+				<div
+					class="relative rounded-2xl border-2 border-ink/80 bg-[#fffdf7] p-6 pt-10 shadow-[6px_6px_0_0_rgb(43_37_33/0.12)] sm:p-8 sm:pt-12 dark:border-slate-600 dark:bg-slate-800"
 				>
-					<div class="mb-4">
-						<FormLabel for="eventName">{m.label_event_name()}</FormLabel>
-						<Input
-							id="eventName"
-							bind:value={eventName}
-							placeholder={m.placeholder_event_name()}
-							error={!!errors.eventName}
-						/>
-						<FormError message={errors.eventName} />
-					</div>
+					<span
+						class="absolute top-3 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-ink/70 bg-paper dark:border-slate-500 dark:bg-slate-900"
+						aria-hidden="true"
+					></span>
+					<h2 class="mb-6 text-center font-display text-2xl font-semibold text-ink dark:text-white">
+						{m.form_title()}
+					</h2>
 
-					<div class="mb-4">
-						<FormLabel for="maxAmount" optional={m.label_max_amount_optional()}>
-							{m.label_max_amount()}
-						</FormLabel>
-						<div class="flex">
-							<Input
-								type="number"
-								id="maxAmount"
-								bind:value={maxAmount}
-								placeholder={m.placeholder_max_amount()}
-								min="1"
-								error={!!errors.maxAmount}
-								class="no-number-spin rounded-r-none border-r-0"
-							/>
-							<Select
-								id="currency"
-								bind:value={currency}
-								options={currencyOptions}
-								aria-label="Currency"
-								class="w-[120px] rounded-l-none border-l-0"
-							/>
+					<!-- Form-level error -->
+					{#if errors.form}
+						<div
+							class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/30 dark:text-red-400"
+						>
+							{errors.form}
 						</div>
-						<FormError message={errors.maxAmount} />
-					</div>
+					{/if}
 
-					<div class="mb-4">
-						<FormLabel for="eventDate" optional={m.label_date_optional()}>
-							{m.label_date()}
-						</FormLabel>
-						<Input type="date" id="eventDate" bind:value={eventDate} />
-					</div>
+					<form
+						onsubmit={(e) => {
+							e.preventDefault();
+							handleSubmit();
+						}}
+					>
+						<div class="mb-4">
+							<FormLabel for="eventName">{m.label_event_name()}</FormLabel>
+							<Input
+								id="eventName"
+								bind:value={eventName}
+								placeholder={m.placeholder_event_name()}
+								error={!!errors.eventName}
+							/>
+							<FormError message={errors.eventName} />
+						</div>
 
-					<div class="mb-4">
-						<FormLabel for="registrationDeadline">{m.label_deadline()}</FormLabel>
-						<Input
-							type="datetime-local"
-							id="registrationDeadline"
-							bind:value={registrationDeadline}
-							error={!!errors.registrationDeadline}
-						/>
-						{#if errors.registrationDeadline}
-							<FormError message={errors.registrationDeadline} />
-						{:else}
-							<span class="mt-1.5 block text-xs text-slate-500 dark:text-slate-400">
-								{m.label_deadline_hint()}
-							</span>
-						{/if}
-					</div>
+						<div class="mb-4">
+							<FormLabel for="maxAmount" optional={m.label_max_amount_optional()}>
+								{m.label_max_amount()}
+							</FormLabel>
+							<div class="flex">
+								<Input
+									type="number"
+									id="maxAmount"
+									bind:value={maxAmount}
+									placeholder={m.placeholder_max_amount()}
+									min="1"
+									error={!!errors.maxAmount}
+									class="no-number-spin rounded-r-none border-r-0"
+								/>
+								<Select
+									id="currency"
+									bind:value={currency}
+									options={currencyOptions}
+									aria-label="Currency"
+									class="w-[120px] rounded-l-none border-l-0"
+								/>
+							</div>
+							<FormError message={errors.maxAmount} />
+						</div>
 
-					<Button type="submit" disabled={isSubmitting}>
-						{isSubmitting ? m.creating() : m.button_create()}
-					</Button>
-				</form>
-			</Card>
+						<div class="mb-4">
+							<FormLabel for="eventDate" optional={m.label_date_optional()}>
+								{m.label_date()}
+							</FormLabel>
+							<Input type="date" id="eventDate" bind:value={eventDate} />
+						</div>
+
+						<div class="mb-4">
+							<FormLabel for="registrationDeadline">{m.label_deadline()}</FormLabel>
+							<Input
+								type="datetime-local"
+								id="registrationDeadline"
+								bind:value={registrationDeadline}
+								error={!!errors.registrationDeadline}
+							/>
+							{#if errors.registrationDeadline}
+								<FormError message={errors.registrationDeadline} />
+							{:else}
+								<span class="mt-1.5 block text-xs text-slate-500 dark:text-slate-400">
+									{m.label_deadline_hint()}
+								</span>
+							{/if}
+						</div>
+
+						<Button type="submit" variant="ink" disabled={isSubmitting}>
+							{isSubmitting ? m.creating() : m.button_create()}
+						</Button>
+					</form>
+				</div>
+			</div>
 		</div>
 	</section>
 
 	<!-- Answers stay in the HTML while collapsed, so search engines read them all. -->
-	<section class="py-10" aria-labelledby="faq-title">
-		<div class="mx-auto max-w-3xl">
-			<h2
-				id="faq-title"
-				class="mb-6 text-xl font-bold tracking-tight text-slate-800 lg:text-2xl dark:text-white"
-			>
-				{m.faq_title()}
-			</h2>
-			<div class="flex flex-col gap-3">
-				{#each faqs as faq (faq.id)}
-					<details
-						class="group rounded-2xl border border-slate-900/5 bg-white shadow-sm transition-colors dark:border-slate-700/50 dark:bg-slate-800/50"
+	<section
+		class="mx-auto grid max-w-5xl gap-8 border-t-2 border-dashed border-ink/15 py-14 lg:grid-cols-[1fr_2fr] lg:gap-16 dark:border-slate-700"
+		aria-labelledby="faq-title"
+	>
+		<h2
+			id="faq-title"
+			class="font-display text-3xl font-semibold text-ink lg:text-4xl dark:text-white"
+		>
+			{m.faq_title()}
+		</h2>
+		<div class="border-t border-ink/15 dark:border-slate-700">
+			{#each faqs as faq (faq.id)}
+				<details class="group border-b border-ink/15 dark:border-slate-700">
+					<summary
+						class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden"
 					>
-						<summary
-							class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden"
+						<h3 class="font-display text-lg font-medium text-ink dark:text-white">
+							{faq.question()}
+						</h3>
+						<span
+							class="shrink-0 font-display text-2xl leading-none text-cranberry transition-transform group-open:rotate-45 motion-reduce:transition-none dark:text-rose-400"
+							aria-hidden="true">+</span
 						>
-							<h3 class="text-base font-semibold text-slate-800 dark:text-white">
-								{faq.question()}
-							</h3>
-							<span
-								class="shrink-0 text-xl leading-none text-rose-500 transition-transform group-open:rotate-45 motion-reduce:transition-none"
-								aria-hidden="true">+</span
-							>
-						</summary>
-						<p class="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-							{faq.answer()}
-						</p>
-					</details>
-				{/each}
-			</div>
+					</summary>
+					<p class="max-w-prose pb-6 leading-relaxed text-ink/75 dark:text-slate-300">
+						{faq.answer()}
+					</p>
+				</details>
+			{/each}
 		</div>
 	</section>
 
-	<section class="pb-10" aria-labelledby="guides-title">
-		<div class="mx-auto max-w-3xl">
+	<section
+		class="mx-auto grid max-w-5xl gap-8 border-t-2 border-dashed border-ink/15 pt-14 lg:grid-cols-[1fr_2fr] lg:gap-16 dark:border-slate-700"
+		aria-labelledby="guides-title"
+	>
+		<div>
 			<h2
 				id="guides-title"
-				class="mb-2 text-xl font-bold tracking-tight text-slate-800 lg:text-2xl dark:text-white"
+				class="mb-3 font-display text-3xl font-semibold text-ink lg:text-4xl dark:text-white"
 			>
 				{m.guides_title()}
 			</h2>
-			<p class="mb-6 text-slate-500 dark:text-slate-400">{m.guides_intro()}</p>
-			<GuideCards ids={GUIDE_IDS} />
+			<p class="text-ink/70 dark:text-slate-400">{m.guides_intro()}</p>
 		</div>
+		<GuideCards ids={GUIDE_IDS} />
 	</section>
 </PageLayout>
 
