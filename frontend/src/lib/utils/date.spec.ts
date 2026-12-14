@@ -7,7 +7,9 @@ beforeAll(() => {
 	const originalTimeZone = process.env.TZ;
 	process.env.TZ = 'Europe/Warsaw';
 	return () => {
-		process.env.TZ = originalTimeZone;
+		// Assigning undefined would store the string "undefined", an invalid zone that falls back to UTC.
+		if (originalTimeZone === undefined) delete process.env.TZ;
+		else process.env.TZ = originalTimeZone;
 	};
 });
 

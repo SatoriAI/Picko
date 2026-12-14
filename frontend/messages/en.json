@@ -160,5 +160,8 @@
 	"created_copy_invite": "Copy invite link",
 	"created_join_hint": "Taking part yourself?",
 	"copy_failed": "Couldn't copy. Select the link below and copy it yourself.",
-	"my_email_backup_hint": "Save this link too, in case the email doesn't arrive."
+	"my_email_backup_hint": "Save this link too, in case the email doesn't arrive.",
+	"create_failed": "Couldn't create the event. Please try again.",
+	"copy_failed_field": "Couldn't copy. The link above is selected: copy it yourself.",
+	"copy_fallback_label": "Link"
 }

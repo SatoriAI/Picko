@@ -21,6 +21,8 @@
 		variant?: 'outline' | 'primary';
 		/** Classes for the wrapper, e.g. `sm:flex-1` to grow in a row */
 		class?: string;
+		/** Id of a read-only field already showing `text`: a failed copy selects it instead of adding another */
+		fallbackFor?: string;
 	}
 
 	let {
@@ -30,8 +32,11 @@
 		label,
 		copiedLabel,
 		variant = 'outline',
-		class: className = ''
+		class: className = '',
+		fallbackFor
 	}: Props = $props();
+
+	const messageId = $props.id();
 
 	const copied = createFeedbackState(feedbackDuration);
 
@@ -49,8 +54,11 @@
 			console.error('Failed to copy:', err);
 			failed = true;
 			await tick();
-			fallbackField?.focus();
-			fallbackField?.select();
+			const field = fallbackFor
+				? (document.getElementById(fallbackFor) as HTMLInputElement | null)
+				: fallbackField;
+			field?.focus();
+			field?.select();
 		}
 	}
 
@@ -76,14 +84,22 @@
 		<span>{copied.active ? displayCopiedLabel : displayLabel}</span>
 	</Button>
 
-	{#if failed}
-		<div role="alert" class="text-left">
-			<p class="mb-1.5 text-sm text-red-600 dark:text-red-400">{m.copy_failed()}</p>
+	<!-- self-stretch: the field takes the whole width even where the button is kept small and centred. -->
+	{#if failed && fallbackFor}
+		<p role="alert" class="self-stretch text-left text-sm text-red-600 dark:text-red-400">
+			{m.copy_failed_field()}
+		</p>
+	{:else if failed}
+		<div class="self-stretch text-left">
+			<p id={messageId} role="alert" class="mb-1.5 text-sm text-red-600 dark:text-red-400">
+				{m.copy_failed()}
+			</p>
 			<input
 				bind:this={fallbackField}
 				readonly
 				value={text}
-				aria-label={m.copy_failed()}
+				aria-label={m.copy_fallback_label()}
+				aria-describedby={messageId}
 				onfocus={(e) => e.currentTarget.select()}
 				class={getFormFieldClasses('min-w-0 font-mono text-sm')}
 			/>

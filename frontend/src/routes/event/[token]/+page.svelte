@@ -171,7 +171,7 @@
 					<!-- Right after creating, the banner above already offers these for the same link. -->
 					{#if !justCreated}
 						<div class="flex gap-2">
-							<CopyButton text={registrationUrl} />
+							<CopyButton text={registrationUrl} fallbackFor="registrationUrl" />
 							<ShareButton url={registrationUrl} title={event.name} />
 						</div>
 					{/if}

@@ -151,9 +151,12 @@
 							{m.my_email_on_the_way()}
 						</p>
 						<p class="mt-1">{m.my_email_backup_hint()}</p>
-						<div class="mt-3 flex justify-center">
-							<CopyButton text={myLink} size="sm" label={m.my_copy_link()} />
-						</div>
+						<CopyButton
+							text={myLink}
+							size="sm"
+							label={m.my_copy_link()}
+							class="mt-3 items-center"
+						/>
 					</div>
 				{:else}
 					<!-- Without an email this page is the only way back to the assignment, so keeping it comes first. -->

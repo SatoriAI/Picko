@@ -6,7 +6,7 @@
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { localizedPage } from '$lib/seo';
 	import { GUIDE_IDS } from '$lib/guides';
-	import { fetchJson } from '$lib/api/client';
+	import { ApiError, fetchJson } from '$lib/api/client';
 	import {
 		PageLayout,
 		SeoHead,
@@ -99,7 +99,11 @@
 			await goto(resolve(`/event/${created.view_token}`), { state: { created: true } });
 		} catch (err) {
 			console.error('Create event request failed', err);
-			errors = { form: m.validation_error() };
+			// Only a rejected payload means a field needs fixing; anything else is ours or the network's.
+			errors = {
+				form:
+					err instanceof ApiError && err.status === 422 ? m.validation_error() : m.create_failed()
+			};
 		} finally {
 			isSubmitting = false;
 		}

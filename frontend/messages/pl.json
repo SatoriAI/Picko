@@ -160,5 +160,8 @@
 	"created_copy_invite": "Kopiuj link z zaproszeniem",
 	"created_join_hint": "Bierzesz udział?",
 	"copy_failed": "Nie udało się skopiować. Zaznacz poniższy link i skopiuj go samodzielnie.",
-	"my_email_backup_hint": "Zapisz też ten link, na wypadek gdyby mail nie dotarł."
+	"my_email_backup_hint": "Zapisz też ten link, na wypadek gdyby mail nie dotarł.",
+	"create_failed": "Nie udało się utworzyć wydarzenia. Spróbuj ponownie.",
+	"copy_failed_field": "Nie udało się skopiować. Link powyżej jest zaznaczony: skopiuj go samodzielnie.",
+	"copy_fallback_label": "Link"
 }
