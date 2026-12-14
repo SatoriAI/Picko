@@ -43,6 +43,16 @@
 		{ value: 'EUR', label: 'EUR' }
 	];
 
+	// The form sits below "How Picko works", out of sight on a phone's first screen: bring it into view and put the
+	// cursor in its first field, so the next keystroke names the event.
+	function startCreating() {
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		document
+			.getElementById('create')
+			?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+		document.getElementById('eventName')?.focus({ preventScroll: true });
+	}
+
 	function validateForm(): boolean {
 		const newErrors: typeof errors = {};
 
@@ -176,6 +186,9 @@
 					</Badge>
 				{/each}
 			</div>
+			<div class="mx-auto mt-8 max-w-xs">
+				<Button size="lg" onclick={startCreating}>{m.hero_cta()}</Button>
+			</div>
 		</div>
 	</section>
 
@@ -196,8 +209,8 @@
 				</div>
 			</div>
 
-			<!-- Form Card (on right) -->
-			<Card>
+			<!-- Form Card (on right). scroll-mt keeps its top clear of the sticky header when the hero button scrolls here. -->
+			<Card id="create" class="scroll-mt-28">
 				<h2 class="mb-6 text-center text-xl font-semibold text-slate-800 dark:text-white">
 					{m.form_title()}
 				</h2>
