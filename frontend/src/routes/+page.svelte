@@ -186,9 +186,9 @@
 		<NameSlips />
 	</section>
 
-	<!-- How it works, then the form itself, written out like a tag to fill in. -->
+	<!-- How it works beside the form itself, written out like a tag to fill in; on wide screens the steps sit level with the tag's middle. -->
 	<section class="border-t-2 border-dashed border-ink/15 py-14 dark:border-slate-700">
-		<div class="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1fr_420px] lg:items-start lg:gap-16">
+		<div class="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1fr_420px] lg:items-center lg:gap-16">
 			<div>
 				<h2 class="mb-8 font-display text-3xl font-semibold text-ink lg:text-4xl dark:text-white">
 					{m.how_it_works_title()}
