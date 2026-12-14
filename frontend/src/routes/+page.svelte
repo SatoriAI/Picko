@@ -12,6 +12,7 @@
 		SeoHead,
 		GuideCards,
 		NameSlips,
+		RibbonDivider,
 		Card,
 		Input,
 		Select,
@@ -187,7 +188,8 @@
 	</section>
 
 	<!-- How it works beside the form itself, written out like a tag to fill in; on wide screens the steps sit level with the tag's middle. -->
-	<section class="border-t-2 border-dashed border-ink/15 py-14 dark:border-slate-700">
+	<RibbonDivider class="mx-auto max-w-5xl" />
+	<section class="py-14">
 		<div class="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1fr_420px] lg:items-center lg:gap-16">
 			<div>
 				<h2 class="mb-8 font-display text-3xl font-semibold text-ink lg:text-4xl dark:text-white">
@@ -314,8 +316,9 @@
 	</section>
 
 	<!-- Answers stay in the HTML while collapsed, so search engines read them all. -->
+	<RibbonDivider class="mx-auto max-w-5xl" />
 	<section
-		class="mx-auto grid max-w-5xl gap-8 border-t-2 border-dashed border-ink/15 py-14 lg:grid-cols-[1fr_2fr] lg:gap-16 dark:border-slate-700"
+		class="mx-auto grid max-w-5xl gap-8 py-14 lg:grid-cols-[1fr_2fr] lg:gap-16"
 		aria-labelledby="faq-title"
 	>
 		<h2
@@ -346,8 +349,9 @@
 		</div>
 	</section>
 
+	<RibbonDivider class="mx-auto max-w-5xl" />
 	<section
-		class="mx-auto grid max-w-5xl gap-8 border-t-2 border-dashed border-ink/15 pt-14 lg:grid-cols-[1fr_2fr] lg:gap-16 dark:border-slate-700"
+		class="mx-auto grid max-w-5xl gap-8 pt-14 lg:grid-cols-[1fr_2fr] lg:gap-16"
 		aria-labelledby="guides-title"
 	>
 		<div>

@@ -25,6 +25,7 @@ export { default as LocalDateTime } from './LocalDateTime.svelte';
 export { default as ActionLink } from './ActionLink.svelte';
 export { default as GuideCards } from './GuideCards.svelte';
 export { default as NameSlips } from './NameSlips.svelte';
+export { default as RibbonDivider } from './RibbonDivider.svelte';
 
 // Icons
 export * from './icons';

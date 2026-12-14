@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { GitHubIcon } from './icons';
+	import RibbonDivider from './RibbonDivider.svelte';
 	import * as m from '$lib/paraglide/messages';
 </script>
 
-<footer
-	class="border-t-2 border-dashed border-ink/15 px-4 py-8 transition-colors sm:px-6 dark:border-slate-700"
->
+<footer class="px-4 pb-8 transition-colors sm:px-6">
+	<RibbonDivider bow={false} class="mx-auto mb-8 max-w-5xl" />
 	<div
 		class="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left"
 	>

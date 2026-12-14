@@ -6,6 +6,7 @@
 	import Button from '../Button.svelte';
 	import Card from '../Card.svelte';
 	import Confetti from './Confetti.svelte';
+	import RibbonDivider from '../RibbonDivider.svelte';
 	import WishlistDisplay from './WishlistDisplay.svelte';
 
 	interface Props {
@@ -134,12 +135,7 @@
 						{receiverName}
 					</h2>
 
-					<!-- Divider -->
-					<div class="my-6 flex items-center gap-4">
-						<div
-							class="h-px flex-1 border-t-2 border-dashed border-ink/15 dark:border-slate-700"
-						></div>
-					</div>
+					<RibbonDivider class="my-6" />
 
 					<!-- Event details -->
 					<div class="space-y-3 text-sm">
