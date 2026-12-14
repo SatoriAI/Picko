@@ -56,6 +56,9 @@
 	let showConfetti = $state(false);
 
 	function handleReveal() {
+		// Not disabled while the box shakes: a disabled button fades and shows a "not allowed" cursor, which reads as
+		// a refused click. A second click during the shake is ignored instead.
+		if (isShaking) return;
 		isShaking = true;
 
 		setTimeout(() => {
@@ -117,7 +120,7 @@
 					{m.join_ready_question()}
 				</p>
 
-				<Button size="lg" block={false} onclick={handleReveal} disabled={isShaking}>
+				<Button size="lg" block={false} onclick={handleReveal}>
 					{m.join_reveal_button()}
 				</Button>
 			</div>

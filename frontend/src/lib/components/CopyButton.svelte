@@ -67,14 +67,11 @@
 </script>
 
 <div class="flex flex-col gap-2 {className}">
-	<!-- The green confirmation is drawn on the outline style; on the stamp the label and icon say it. -->
+	<!-- The green confirmation replaces the outline style; on the stamp the label and icon say it. -->
 	<Button
-		{variant}
+		variant={copied.active && variant === 'outline' ? 'success' : variant}
 		{size}
 		onclick={handleCopy}
-		class={copied.active && variant === 'outline'
-			? 'border-pine bg-pine/10 text-pine dark:border-emerald-400 dark:text-emerald-400'
-			: ''}
 	>
 		{#if copied.active}
 			<CheckIcon class="h-4 w-4" />

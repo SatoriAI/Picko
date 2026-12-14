@@ -3,7 +3,7 @@
  * action that navigates.
  */
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'success';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const baseClasses =
@@ -23,6 +23,10 @@ const variantClasses: Record<ButtonVariant, string> = {
 		'border-2 border-ink/20 bg-card text-ink hover:border-ink/60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-400',
 	outline:
 		'border-2 border-ink bg-card text-ink hover:bg-paper active:translate-y-px dark:border-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
+	// The outline button once its action worked, e.g. "Copied": its own colours, never layered over outline's,
+	// because two utilities for one property resolve by stylesheet order rather than class order.
+	success:
+		'border-2 border-pine bg-pine/10 text-pine dark:border-emerald-400 dark:bg-emerald-400/10 dark:text-emerald-400',
 	ghost:
 		'text-ink/70 hover:bg-ink/5 hover:text-ink dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200'
 };
