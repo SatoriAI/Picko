@@ -9,6 +9,27 @@
    every weight we use, and no request leaves for Google. */
 @theme {
 	--font-sans: 'Outfit Variable', system-ui, sans-serif;
+	/* Headings on the landing page and the wordmark: a soft serif, so the page reads like printed stationery. */
+	--font-display: 'Fraunces Variable', Georgia, serif;
+	/* The names on the paper slips, as if written by hand. */
+	--font-hand: 'Caveat', 'Segoe Print', cursive;
+
+	/* Paper, the ink written on it, and the colours of wrapping: the palette every page draws from. Keep
+	   --color-paper in step with theme-color in app.html and +layout.svelte. */
+	--color-paper: #f6f0e4;
+	--color-ink: #2b2521;
+	--color-cranberry: #b3262f;
+	--color-pine: #24533f;
+	--color-kraft: #c49a5e;
+}
+
+/* A faint fibre in the light background, so the page is paper rather than a flat fill. */
+.paper-grain {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .14 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .paper-grain {
+	background-image: none;
 }
 
 /* Chip component styles */
@@ -49,21 +70,6 @@
 /* ==========================================
    Christmas Theme Styles
    ========================================== */
-
-/* Christmas theme subtle background enhancements */
-.christmas-theme {
-	background-image: linear-gradient(
-		to bottom right,
-		#fef3c7,
-		/* amber-100 */ #ecfdf5,
-		/* emerald-50 */ #fef2f2 /* rose-50 */
-	);
-}
-
-.dark .christmas-theme {
-	background-image: none;
-	background-color: #0f172a; /* slate-900 */
-}
 
 /* Festive glow on cards during Christmas */
 .christmas-theme :where(article, .card-festive) {

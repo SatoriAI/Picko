@@ -3,7 +3,7 @@
 
 	interface Props {
 		type?: 'button' | 'submit';
-		variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+		variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'ink';
 		size?: 'sm' | 'md' | 'lg';
 		onclick?: () => void;
 		disabled?: boolean;
@@ -37,12 +37,14 @@
 			'w-full border-[1.5px] border-slate-200 bg-transparent text-slate-600 hover:border-rose-500 hover:bg-rose-500/5 hover:text-rose-500 dark:border-slate-600 dark:text-slate-400',
 		outline:
 			'border-2 border-dashed border-slate-300 text-slate-500 hover:border-orange-500 hover:bg-orange-500/5 hover:text-orange-500 dark:border-slate-600 dark:text-slate-400 dark:hover:text-orange-400',
+		// Pressed into the paper like a stamp: a flat colour with a hard shadow that the button sinks into on click.
+		ink: 'w-full border-2 border-ink bg-cranberry text-white shadow-[4px_4px_0_0_var(--color-ink)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-x-1 active:translate-y-1 active:shadow-none dark:border-rose-300 dark:bg-rose-700 dark:shadow-[4px_4px_0_0_rgb(0_0_0/0.6)] dark:hover:shadow-[6px_6px_0_0_rgb(0_0_0/0.6)] motion-reduce:transition-none',
 		ghost:
 			'text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200'
 	};
 
 	const disabledClasses =
-		'cursor-not-allowed opacity-60 hover:translate-y-0 hover:shadow-none active:translate-y-0';
+		'cursor-not-allowed opacity-60 hover:translate-x-0 hover:translate-y-0 hover:shadow-none active:translate-x-0 active:translate-y-0';
 
 	let computedClasses = $derived(
 		[

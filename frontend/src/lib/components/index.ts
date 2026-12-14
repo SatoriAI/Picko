@@ -15,9 +15,7 @@ export { default as Button } from './Button.svelte';
 export { default as IconButton } from './IconButton.svelte';
 
 // UI components
-export { default as Badge } from './Badge.svelte';
 export { default as StepBadge } from './StepBadge.svelte';
-export { default as StepCard } from './StepCard.svelte';
 export { default as Chip } from './Chip.svelte';
 export { default as ThemeToggle } from './ThemeToggle.svelte';
 export { default as LanguageSwitcher } from './LanguageSwitcher.svelte';
@@ -26,6 +24,7 @@ export { default as ShareButton } from './ShareButton.svelte';
 export { default as LocalDateTime } from './LocalDateTime.svelte';
 export { default as ActionLink } from './ActionLink.svelte';
 export { default as GuideCards } from './GuideCards.svelte';
+export { default as NameSlips } from './NameSlips.svelte';
 
 // Icons
 export * from './icons';
