@@ -1,6 +1,10 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
+	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
+	import { replaceState } from '$app/navigation';
+	import { onMount } from 'svelte';
 	import { formatDateLong } from '$lib/utils/date';
 	import { DEFAULT_CURRENCY } from '$lib/constants';
 	import {
@@ -12,7 +16,8 @@
 		CountdownTimer,
 		WishlistDisplay,
 		StepBadge,
-		CopyButton
+		CopyButton,
+		ShareButton
 	} from '$lib/components';
 	import type { EventData } from '$lib/types';
 
@@ -29,6 +34,13 @@
 			? `${window.location.origin}/register/${event.registrationToken}`
 			: `/register/${event.registrationToken}`
 	);
+
+	// Set by the homepage when it sends the organizer here right after creating the event. Read once, then cleared,
+	// so a reload or the back button opens the plain page instead of the banner popping in after hydration.
+	const justCreated = page.state.created === true;
+	onMount(() => {
+		if (justCreated) replaceState(resolve(`/event/${page.params.token}`), {});
+	});
 
 	// Handle countdown completion
 	function handleCountdownComplete() {
@@ -51,6 +63,36 @@
 	</section>
 
 	<div class="mx-auto max-w-3xl space-y-6">
+		{#if justCreated}
+			<!-- The organizer's first job is sending the invite, so the link to send comes first, ahead of joining. -->
+			<Card class="p-6 text-center">
+				<div class="mb-3 text-4xl" aria-hidden="true">🎉</div>
+				<h2 class="mb-2 text-xl font-semibold text-slate-800 dark:text-white">
+					{m.created_title()}
+				</h2>
+				<p class="mb-5 text-slate-600 dark:text-slate-300">{m.created_desc()}</p>
+				<div class="flex flex-col gap-2 sm:flex-row">
+					<CopyButton
+						text={registrationUrl}
+						variant="primary"
+						label={m.created_copy_invite()}
+						class="sm:flex-1"
+					/>
+					<ShareButton url={registrationUrl} title={event.name} />
+				</div>
+				<p class="mt-5 text-sm text-slate-600 dark:text-slate-300">
+					{m.created_join_hint()}
+					<a
+						href={resolve(`/register/${event.registrationToken}`)}
+						class="font-semibold text-rose-600 underline-offset-2 hover:underline dark:text-rose-400"
+					>
+						{m.created_join_button()}
+					</a>
+				</p>
+				<p class="mt-2 text-sm text-slate-500 dark:text-slate-400">{m.created_bookmark_hint()}</p>
+			</Card>
+		{/if}
+
 		<!-- STEP 1: Event Summary Card -->
 		<Card class="p-6">
 			<h2 class="mb-5 flex items-center gap-3 text-lg font-semibold text-slate-800 dark:text-white">
@@ -119,14 +161,20 @@
 				</p>
 
 				<!-- Registration Link -->
-				<div class="mb-6 flex gap-2">
+				<div class="mb-6 flex flex-col gap-2 sm:flex-row">
 					<Input
 						id="registrationUrl"
 						value={registrationUrl}
 						readonly
-						class="flex-1 font-mono text-sm"
+						class="min-w-0 flex-1 font-mono text-sm"
 					/>
-					<CopyButton text={registrationUrl} />
+					<!-- Right after creating, the banner above already offers these for the same link. -->
+					{#if !justCreated}
+						<div class="flex gap-2">
+							<CopyButton text={registrationUrl} fallbackFor="registrationUrl" />
+							<ShareButton url={registrationUrl} title={event.name} />
+						</div>
+					{/if}
 				</div>
 
 				<!-- Countdown Timer -->
@@ -135,7 +183,7 @@
 					onComplete={handleCountdownComplete}
 					variant="gradient"
 				/>
-				<p class="mt-4 text-center text-sm text-white/90">
+				<p class="mt-4 text-center text-sm text-slate-500 dark:text-slate-400">
 					{m.draw_at_deadline()}
 				</p>
 			</Card>

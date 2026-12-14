@@ -25,3 +25,18 @@ export function formatDateLong(
 		day: 'numeric'
 	});
 }
+
+/** Date and time with the reader's time zone, for moments such as the registration deadline. */
+export function formatDateTime(dateStr: string, locale: SupportedLocale): string {
+	const date = new Date(dateStr);
+	if (!Number.isFinite(date.getTime())) return '';
+
+	return date.toLocaleString(toIntlLocale(locale), {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+		hour: 'numeric',
+		minute: '2-digit',
+		timeZoneName: 'short'
+	});
+}

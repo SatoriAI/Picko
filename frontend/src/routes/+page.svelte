@@ -6,7 +6,7 @@
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { localizedPage } from '$lib/seo';
 	import { GUIDE_IDS } from '$lib/guides';
-	import { fetchJson } from '$lib/api/client';
+	import { ApiError, fetchJson } from '$lib/api/client';
 	import {
 		PageLayout,
 		SeoHead,
@@ -84,7 +84,7 @@
 		errors = {};
 
 		try {
-			const created = await fetchJson<{ id: number; registration_token: string }>('/api/event', {
+			const created = await fetchJson<{ view_token: string }>('/api/event', {
 				method: 'POST',
 				body: JSON.stringify({
 					name: eventName.trim(),
@@ -95,11 +95,15 @@
 				})
 			});
 
-			// Redirect to registration page so the creator can join as participant
-			await goto(resolve(`/register/${created.registration_token}`));
+			// The organizer starts on the event page: it holds the invite link, and from there they can join too.
+			await goto(resolve(`/event/${created.view_token}`), { state: { created: true } });
 		} catch (err) {
 			console.error('Create event request failed', err);
-			errors = { form: m.validation_error() };
+			// Only a rejected payload means a field needs fixing; anything else is ours or the network's.
+			errors = {
+				form:
+					err instanceof ApiError && err.status === 422 ? m.validation_error() : m.create_failed()
+			};
 		} finally {
 			isSubmitting = false;
 		}

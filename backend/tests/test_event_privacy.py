@@ -41,3 +41,29 @@ async def test_the_pages_that_link_to_the_event_page_carry_its_token(client):
 
     assert by_registration["view_token"] == event["view_token"]
     assert status["event"]["view_token"] == event["view_token"]
+
+
+async def test_the_status_page_says_whether_an_email_was_given_but_not_which(client):
+    event = await create_event(client)
+    with_email = (await register(client, event["registration_token"], "Ann", "ann@example.com")).json()
+    without_email = (await register(client, event["registration_token"], "Bob")).json()
+
+    ann = (await client.get(f"/participant/me/{with_email['access_token']}")).json()
+    bob = (await client.get(f"/participant/me/{without_email['access_token']}")).json()
+
+    assert ann["has_email"] is True
+    assert bob["has_email"] is False
+    assert "ann@example.com" not in str(ann)
+
+
+async def test_a_blank_stored_email_counts_as_no_email(client):
+    event = await create_event(client)
+    registered = (await register(client, event["registration_token"], "Ann")).json()
+    # The API stores no blank address, but a row written another way may hold one; nothing would be sent to it.
+    await fetch_all(
+        "UPDATE participant SET email = '  ' WHERE access_token = :token RETURNING id", token=registered["access_token"]
+    )
+
+    status = (await client.get(f"/participant/me/{registered['access_token']}")).json()
+
+    assert status["has_email"] is False

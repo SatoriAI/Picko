@@ -7,7 +7,9 @@
 		GiftBoxReveal,
 		CountdownTimer,
 		CopyButton,
-		ActionLink
+		ShareButton,
+		ActionLink,
+		Card
 	} from '$lib/components';
 	import type { MyStatusData } from '$lib/types';
 
@@ -141,29 +143,47 @@
 					✨ {m.my_draw_will_happen()}
 				</p>
 
-				<!-- Primary action -->
-				<div class="mb-8 flex justify-center">
-					<a
-						href={resolve(`/event/${status.event.view_token}`)}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 px-6 py-3 font-medium text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
-					>
-						<span>👥</span>
-						{m.my_view_event_button()}
-					</a>
-				</div>
-
-				<!-- Smart hint with copy option -->
-				<div class="px-5 py-4">
-					<p class="text-center text-sm text-slate-500 dark:text-slate-400">
-						<span class="mr-1">📧</span>{m.my_email_hint()}
-						<br />
-						<span class="text-slate-500 dark:text-slate-400">{m.my_no_email_hint()}</span>
-					</p>
-					<div class="mt-3 flex justify-center">
-						<CopyButton text={myLink} size="sm" label={m.my_copy_link()} />
+				{#if status.has_email}
+					<!-- An address can be mistyped or bounce, so the link stays worth saving, just less loudly. -->
+					<div class="mb-6 text-center text-sm text-slate-500 dark:text-slate-400">
+						<p>
+							<span aria-hidden="true">📧</span>
+							{m.my_email_on_the_way()}
+						</p>
+						<p class="mt-1">{m.my_email_backup_hint()}</p>
+						<CopyButton
+							text={myLink}
+							size="sm"
+							label={m.my_copy_link()}
+							class="mt-3 items-center"
+						/>
 					</div>
+				{:else}
+					<!-- Without an email this page is the only way back to the assignment, so keeping it comes first. -->
+					<Card class="mb-6 p-5 text-center sm:p-6">
+						<h2 class="mb-1 text-lg font-semibold text-slate-800 dark:text-white">
+							{m.my_save_link_title()}
+						</h2>
+						<p class="mb-4 text-sm text-slate-500 dark:text-slate-400">
+							{m.my_save_link_desc()}
+						</p>
+						<div class="flex flex-col gap-2 sm:flex-row">
+							<CopyButton
+								text={myLink}
+								variant="primary"
+								label={m.my_copy_link()}
+								class="sm:flex-1"
+							/>
+							<ShareButton url={myLink} title={status.event.name} />
+						</div>
+					</Card>
+				{/if}
+
+				<div class="flex flex-wrap items-center justify-center gap-3">
+					<ActionLink href={resolve(`/event/${status.event.view_token}`)}>
+						<span aria-hidden="true">👥</span>
+						{m.my_view_event_button()}
+					</ActionLink>
 				</div>
 			</div>
 		</div>
