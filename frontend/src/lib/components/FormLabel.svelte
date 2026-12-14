@@ -10,7 +10,7 @@
 	let { for: forId, optional, children }: Props = $props();
 </script>
 
-<label for={forId} class="mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300">
+<label for={forId} class="mb-1.5 block text-sm font-medium text-ink/80 dark:text-slate-300">
 	{@render children()}
 	{#if optional}
 		<span class="font-normal text-slate-500 dark:text-slate-400">{optional}</span>

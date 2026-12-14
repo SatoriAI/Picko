@@ -16,7 +16,8 @@
 		FormError,
 		Button,
 		Chip,
-		LocalDateTime
+		LocalDateTime,
+		getButtonClasses
 	} from '$lib/components';
 	import type { RegistrationEventData } from '$lib/types';
 
@@ -108,15 +109,13 @@
 		<div class="mx-auto max-w-xl">
 			<!-- Event Info Header -->
 			<div class="mb-6 text-center">
-				<div
-					class="mb-3 inline-block rounded-full bg-gradient-to-r from-orange-500 to-pink-500 px-4 py-1.5 text-sm font-medium text-white"
-				>
-					🎄 {event.name}
-				</div>
-				<h1 class="mb-2 text-2xl font-bold text-slate-800 sm:text-3xl dark:text-white">
+				<p class="mb-2 -rotate-2 font-hand text-2xl text-pine sm:text-3xl dark:text-emerald-400">
+					{event.name}
+				</p>
+				<h1 class="mb-2 font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
 					{m.register_title()}
 				</h1>
-				<p class="text-slate-500 dark:text-slate-400">
+				<p class="text-ink/60 dark:text-slate-400">
 					{m.register_subtitle()}
 				</p>
 			</div>
@@ -124,11 +123,10 @@
 			{#if deadlinePassed}
 				<!-- Registration closed -->
 				<Card class="p-6 text-center">
-					<div class="mb-4 text-5xl">⏰</div>
-					<h2 class="mb-2 text-xl font-semibold text-slate-800 dark:text-white">
+					<h2 class="mb-2 font-display text-xl font-semibold text-ink dark:text-white">
 						{m.registration_closed_title()}
 					</h2>
-					<p class="text-slate-500 dark:text-slate-400">
+					<p class="text-ink/60 dark:text-slate-400">
 						{m.registration_closed_desc()}
 					</p>
 					<div class="mt-5 flex justify-center">
@@ -136,9 +134,9 @@
 							href={resolve(`/event/${event.viewToken}`)}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 px-6 py-3 font-medium text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
+							class={getButtonClasses({ block: false })}
 						>
-							<span>👥</span>
+							<span aria-hidden="true">👥</span>
 							{m.my_view_event_button()}
 						</a>
 					</div>
@@ -148,7 +146,7 @@
 				<Card class="mb-6 p-4">
 					<div class="grid gap-3 text-sm sm:grid-cols-2">
 						{#if event.date}
-							<div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+							<div class="flex items-center gap-2 text-ink/75 dark:text-slate-300">
 								<span>📅</span>
 								<span>
 									{m.join_event_date()}: <strong>{formatDateLong(event.date, getLocale())}</strong>
@@ -156,7 +154,7 @@
 							</div>
 						{/if}
 						{#if event.maxAmount}
-							<div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+							<div class="flex items-center gap-2 text-ink/75 dark:text-slate-300">
 								<span>💰</span>
 								<span>
 									{m.join_budget()}:
@@ -164,14 +162,14 @@
 								</span>
 							</div>
 						{/if}
-						<div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+						<div class="flex items-center gap-2 text-ink/75 dark:text-slate-300">
 							<span>⏰</span>
 							<span>
 								{m.deadline_label()}:
 								<strong><LocalDateTime value={event.registrationDeadline} /></strong>
 							</span>
 						</div>
-						<div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+						<div class="flex items-center gap-2 text-ink/75 dark:text-slate-300">
 							<span>👥</span>
 							<span>
 								{m.registered_count({ count: event.participants.length })}
@@ -218,7 +216,7 @@
 								bind:value={email}
 								placeholder={m.placeholder_email()}
 							/>
-							<span class="mt-1.5 block text-xs text-slate-500 dark:text-slate-400">
+							<span class="mt-1.5 block text-xs text-ink/60 dark:text-slate-400">
 								{m.email_hint()}
 							</span>
 						</div>
@@ -238,13 +236,13 @@
 								placeholder={m.placeholder_wishlist()}
 								rows={3}
 							/>
-							<span class="mt-1.5 block text-xs text-slate-500 dark:text-slate-400">
+							<span class="mt-1.5 block text-xs text-ink/60 dark:text-slate-400">
 								{m.wishlist_hint()}
 							</span>
 
 							{#if wishlistItems.length > 0}
 								<div class="mt-3">
-									<span class="mb-2 block text-xs font-medium text-slate-500 dark:text-slate-400">
+									<span class="mb-2 block text-xs font-medium text-ink/60 dark:text-slate-400">
 										{m.wishlist_preview()}
 									</span>
 									<div class="flex flex-wrap gap-2">
@@ -256,7 +254,7 @@
 							{/if}
 						</div>
 
-						<Button type="submit" disabled={isSubmitting} class="w-full">
+						<Button type="submit" disabled={isSubmitting}>
 							{isSubmitting ? m.registering() : m.register_button()}
 						</Button>
 					</form>
@@ -267,7 +265,7 @@
 			{#if event.participants.length > 0}
 				<div class="mt-6">
 					<h3
-						class="mb-3 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400"
+						class="mb-3 text-sm font-medium tracking-wide text-ink/60 uppercase dark:text-slate-400"
 					>
 						{m.already_registered()}
 					</h3>

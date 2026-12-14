@@ -12,6 +12,8 @@
 		SeoHead,
 		GuideCards,
 		NameSlips,
+		RibbonDivider,
+		Card,
 		Input,
 		Select,
 		FormLabel,
@@ -175,7 +177,7 @@
 			</p>
 			<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
 				<div class="sm:w-auto">
-					<Button variant="ink" size="lg" onclick={startCreating}>{m.hero_cta()}</Button>
+					<Button size="lg" onclick={startCreating}>{m.hero_cta()}</Button>
 				</div>
 				<p class="max-w-56 text-sm leading-snug text-ink/60 dark:text-slate-400">
 					{m.hero_fine_print()}
@@ -185,9 +187,10 @@
 		<NameSlips />
 	</section>
 
-	<!-- How it works, then the form itself, written out like a tag to fill in. -->
-	<section class="border-t-2 border-dashed border-ink/15 py-14 dark:border-slate-700">
-		<div class="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1fr_420px] lg:items-start lg:gap-16">
+	<!-- How it works beside the form itself, written out like a tag to fill in; on wide screens the steps sit level with the tag's middle. -->
+	<RibbonDivider class="mx-auto max-w-5xl" />
+	<section class="py-14">
+		<div class="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1fr_420px] lg:items-center lg:gap-16">
 			<div>
 				<h2 class="mb-8 font-display text-3xl font-semibold text-ink lg:text-4xl dark:text-white">
 					{m.how_it_works_title()}
@@ -219,9 +222,7 @@
 					class="absolute -top-6 left-1/2 h-10 w-0.5 -translate-x-1/2 bg-kraft"
 					aria-hidden="true"
 				></span>
-				<div
-					class="relative rounded-2xl border-2 border-ink/80 bg-[#fffdf7] p-6 pt-10 shadow-[6px_6px_0_0_rgb(43_37_33/0.12)] sm:p-8 sm:pt-12 dark:border-slate-600 dark:bg-slate-800"
-				>
+				<Card class="relative pt-10 sm:pt-12">
 					<span
 						class="absolute top-3 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-ink/70 bg-paper dark:border-slate-500 dark:bg-slate-900"
 						aria-hidden="true"
@@ -305,18 +306,19 @@
 							{/if}
 						</div>
 
-						<Button type="submit" variant="ink" disabled={isSubmitting}>
+						<Button type="submit" disabled={isSubmitting}>
 							{isSubmitting ? m.creating() : m.button_create()}
 						</Button>
 					</form>
-				</div>
+				</Card>
 			</div>
 		</div>
 	</section>
 
 	<!-- Answers stay in the HTML while collapsed, so search engines read them all. -->
+	<RibbonDivider class="mx-auto max-w-5xl" />
 	<section
-		class="mx-auto grid max-w-5xl gap-8 border-t-2 border-dashed border-ink/15 py-14 lg:grid-cols-[1fr_2fr] lg:gap-16 dark:border-slate-700"
+		class="mx-auto grid max-w-5xl gap-8 py-14 lg:grid-cols-[1fr_2fr] lg:gap-16"
 		aria-labelledby="faq-title"
 	>
 		<h2
@@ -347,8 +349,9 @@
 		</div>
 	</section>
 
+	<RibbonDivider class="mx-auto max-w-5xl" />
 	<section
-		class="mx-auto grid max-w-5xl gap-8 border-t-2 border-dashed border-ink/15 pt-14 lg:grid-cols-[1fr_2fr] lg:gap-16 dark:border-slate-700"
+		class="mx-auto grid max-w-5xl gap-8 pt-14 lg:grid-cols-[1fr_2fr] lg:gap-16"
 		aria-labelledby="guides-title"
 	>
 		<div>

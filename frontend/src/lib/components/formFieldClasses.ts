@@ -9,13 +9,13 @@ const baseClasses =
 	'w-full rounded-xl border-[1.5px] px-4 py-3 text-base transition-all focus:outline-none';
 
 const normalClasses = [
-	'border-slate-200 bg-slate-50 text-slate-800 placeholder-slate-500',
-	'focus:border-rose-500 focus:ring-[3px] focus:ring-rose-500/10 focus:bg-white',
+	'border-ink/20 bg-white text-ink placeholder-slate-500',
+	'focus:border-cranberry focus:ring-[3px] focus:ring-cranberry/15',
 	'dark:border-slate-600 dark:bg-slate-700/50 dark:text-white dark:placeholder-slate-400 dark:focus:bg-slate-700 dark:focus:placeholder-slate-300'
 ].join(' ');
 
 const errorClasses = [
-	'border-red-400 bg-red-50/50 text-slate-800 placeholder-slate-500',
+	'border-red-400 bg-red-50/50 text-ink placeholder-slate-500',
 	'focus:border-red-500 focus:ring-[3px] focus:ring-red-500/10 focus:bg-white',
 	'dark:border-red-500/70 dark:bg-red-900/20 dark:text-white dark:placeholder-slate-400 dark:focus:bg-slate-700 dark:focus:placeholder-slate-300'
 ].join(' ');

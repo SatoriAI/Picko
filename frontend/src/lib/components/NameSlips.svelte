@@ -51,7 +51,7 @@
 				style:rotate="{slip.r + nudges[i].r}deg"
 			>
 				<span
-					class="slip-paper block bg-[#fffdf7] py-1.5 pr-6 pl-4 font-hand text-2xl leading-none whitespace-nowrap text-ink sm:text-[1.7rem] dark:bg-slate-200"
+					class="slip-paper block bg-card py-1.5 pr-6 pl-4 font-hand text-2xl leading-none whitespace-nowrap text-ink sm:text-[1.7rem] dark:bg-slate-200"
 				>
 					{name}
 				</span>

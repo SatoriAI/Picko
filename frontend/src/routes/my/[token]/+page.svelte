@@ -54,9 +54,9 @@
 		<!-- Loading state when countdown reaches 0 -->
 		<div class="flex min-h-[70vh] flex-col items-center justify-center py-8">
 			<div
-				class="mb-6 h-12 w-12 animate-spin rounded-full border-4 border-orange-200 border-t-orange-500"
+				class="mb-6 h-12 w-12 animate-spin rounded-full border-4 border-ink/15 border-t-cranberry motion-reduce:animate-none dark:border-slate-700 dark:border-t-rose-400"
 			></div>
-			<p class="text-lg font-medium text-slate-600 dark:text-slate-300">
+			<p class="text-lg font-medium text-ink/75 dark:text-slate-300">
 				{m.my_loading_draw()}
 			</p>
 		</div>
@@ -64,25 +64,19 @@
 		<!-- Draw failed - not enough participants -->
 		<div class="flex min-h-[70vh] flex-col items-center justify-center py-8">
 			<div class="mx-auto max-w-md text-center">
-				<div class="mb-6 text-6xl">😔</div>
-				<h1 class="mb-3 text-2xl font-bold text-slate-800 dark:text-white">
+				<h1 class="mb-3 font-display text-3xl font-semibold text-ink dark:text-white">
 					{m.my_draw_failed_title()}
 				</h1>
-				<p class="mb-2 text-slate-500 dark:text-slate-400">
+				<p class="mb-2 text-ink/60 dark:text-slate-400">
 					{m.my_draw_failed_desc()}
 				</p>
-				<p class="mb-8 text-sm text-slate-500 dark:text-slate-400">
+				<p class="mb-8 text-sm text-ink/60 dark:text-slate-400">
 					{m.my_draw_failed_contact()}
 				</p>
-				<a
-					href={resolve(`/event/${status.event.view_token}`)}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-5 py-3 font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
-				>
-					<span>👥</span>
+				<ActionLink href={resolve(`/event/${status.event.view_token}`)}>
+					<span aria-hidden="true">👥</span>
 					{m.my_view_event_button()}
-				</a>
+				</ActionLink>
 			</div>
 		</div>
 	{:else if status.assignment}
@@ -121,10 +115,10 @@
 			<div class="mx-auto w-full max-w-lg px-4">
 				<!-- Header -->
 				<div class="mb-10 text-center">
-					<h1 class="mb-2 text-2xl font-bold text-slate-800 sm:text-3xl dark:text-white">
+					<h1 class="mb-2 font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
 						{m.my_greeting({ name: status.participant_name })}
 					</h1>
-					<p class="text-slate-500 dark:text-slate-400">
+					<p class="text-ink/60 dark:text-slate-400">
 						{m.my_waiting_subtitle({ event: status.event.name })}
 					</p>
 				</div>
@@ -139,13 +133,13 @@
 				</div>
 
 				<!-- Assignment message -->
-				<p class="mb-10 text-center text-sm text-slate-500 dark:text-slate-400">
-					✨ {m.my_draw_will_happen()}
+				<p class="mb-10 text-center text-sm text-ink/60 dark:text-slate-400">
+					{m.my_draw_will_happen()}
 				</p>
 
 				{#if status.has_email}
 					<!-- An address can be mistyped or bounce, so the link stays worth saving, just less loudly. -->
-					<div class="mb-6 text-center text-sm text-slate-500 dark:text-slate-400">
+					<div class="mb-6 text-center text-sm text-ink/60 dark:text-slate-400">
 						<p>
 							<span aria-hidden="true">📧</span>
 							{m.my_email_on_the_way()}
@@ -161,10 +155,10 @@
 				{:else}
 					<!-- Without an email this page is the only way back to the assignment, so keeping it comes first. -->
 					<Card class="mb-6 p-5 text-center sm:p-6">
-						<h2 class="mb-1 text-lg font-semibold text-slate-800 dark:text-white">
+						<h2 class="mb-1 font-display text-xl font-semibold text-ink dark:text-white">
 							{m.my_save_link_title()}
 						</h2>
-						<p class="mb-4 text-sm text-slate-500 dark:text-slate-400">
+						<p class="mb-4 text-sm text-ink/60 dark:text-slate-400">
 							{m.my_save_link_desc()}
 						</p>
 						<div class="flex flex-col gap-2 sm:flex-row">

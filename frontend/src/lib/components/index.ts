@@ -12,7 +12,7 @@ export { default as Select } from './Select.svelte';
 export { default as FormLabel } from './FormLabel.svelte';
 export { default as FormError } from './FormError.svelte';
 export { default as Button } from './Button.svelte';
-export { default as IconButton } from './IconButton.svelte';
+export { getButtonClasses } from './buttonClasses';
 
 // UI components
 export { default as StepBadge } from './StepBadge.svelte';
@@ -25,6 +25,7 @@ export { default as LocalDateTime } from './LocalDateTime.svelte';
 export { default as ActionLink } from './ActionLink.svelte';
 export { default as GuideCards } from './GuideCards.svelte';
 export { default as NameSlips } from './NameSlips.svelte';
+export { default as RibbonDivider } from './RibbonDivider.svelte';
 
 // Icons
 export * from './icons';

@@ -12,7 +12,7 @@
 
 <div
 	{id}
-	class="rounded-2xl border border-slate-900/5 bg-white p-6 shadow-lg shadow-slate-900/5 transition-colors dark:border-slate-700/50 dark:bg-slate-800/80 dark:shadow-slate-900/50 sm:p-8 {className}"
+	class="rounded-2xl border-2 border-ink/80 bg-card p-6 shadow-[6px_6px_0_0_rgb(43_37_33/0.12)] transition-colors sm:p-8 dark:border-slate-600 dark:bg-slate-800 dark:shadow-[6px_6px_0_0_rgb(0_0_0/0.35)] {className}"
 >
 	{@render children()}
 </div>
