@@ -2,6 +2,7 @@
 	import { GitHubIcon } from './icons';
 	import RibbonDivider from './RibbonDivider.svelte';
 	import * as m from '$lib/paraglide/messages';
+	import { BUY_ME_A_COFFEE_URL } from '$lib/constants';
 </script>
 
 <footer class="px-4 pb-8 transition-colors sm:px-6">
@@ -12,7 +13,16 @@
 		<p class="text-sm text-ink/60 dark:text-slate-400">
 			{m.footer_copyright({ year: String(new Date().getFullYear()), name: 'Dawid Hanrahan' })}
 		</p>
-		<div class="flex items-center gap-5">
+		<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+			<a
+				href={BUY_ME_A_COFFEE_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-sm font-medium text-ink/60 transition-colors hover:text-cranberry dark:text-slate-400"
+			>
+				<span aria-hidden="true">☕</span>
+				{m.footer_coffee()}
+			</a>
 			<a
 				href="https://dawidhanrahan.com"
 				target="_blank"

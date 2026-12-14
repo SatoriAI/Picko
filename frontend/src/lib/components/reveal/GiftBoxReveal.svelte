@@ -2,7 +2,7 @@
 	import * as m from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { formatDateLong } from '$lib/utils/date';
-	import { DEFAULT_CURRENCY } from '$lib/constants';
+	import { BUY_ME_A_COFFEE_URL, DEFAULT_CURRENCY } from '$lib/constants';
 	import Button from '../Button.svelte';
 	import Card from '../Card.svelte';
 	import Confetti from './Confetti.svelte';
@@ -174,6 +174,22 @@
 				<p class="mt-6 flex items-center gap-2 text-center text-sm text-ink/60 dark:text-slate-400">
 					<span aria-hidden="true">🤫</span>
 					{m.join_keep_secret()}
+				</p>
+
+				<!-- Asked only once the box is open: the person has what they came for, so it reads as thanks, not a toll. -->
+				<p class="mt-3 max-w-sm text-center text-xs text-ink/60 dark:text-slate-400">
+					{m.reveal_coffee_lead()}
+					<!-- One unbreakable unit, so the cup never wraps onto a line of its own. -->
+					<span class="whitespace-nowrap">
+						<a
+							href={BUY_ME_A_COFFEE_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="underline decoration-ink/30 underline-offset-2 transition-colors hover:text-cranberry dark:decoration-slate-600"
+							>{m.reveal_coffee_link()}</a
+						>
+						<span aria-hidden="true">☕</span>
+					</span>
 				</p>
 			</div>
 		{/if}
