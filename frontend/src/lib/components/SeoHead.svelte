@@ -19,7 +19,12 @@
 	const OG_LOCALES = { en: 'en_US', pl: 'pl_PL' } as const;
 	const locale = getLocale();
 	const canonical = $derived(localizedPage(page.url.origin, route, locale));
-	const ogImage = $derived(new URL(`/og-${locale}.png`, page.url.origin).href);
+	// Bump OG_IMAGE_VERSION whenever brand/render.sh redraws the images: Facebook, Slack and Messenger cache a preview by
+	// its URL, so without a new one they keep showing the old picture.
+	const OG_IMAGE_VERSION = 2;
+	const ogImage = $derived(
+		new URL(`/og-${locale}.png?v=${OG_IMAGE_VERSION}`, page.url.origin).href
+	);
 	// `<` is escaped so no string can close the tag, and the closing tag is split so it doesn't end this component's
 	// own <script> block.
 	const structuredDataTags = $derived(

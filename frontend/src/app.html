@@ -8,6 +8,8 @@
 		<!-- Not favicon.ico: adapter-node's MIME table has no .ico entry, so that file is served without a Content-Type. It
 		     stays in static/ for clients that request /favicon.ico by convention. -->
 		<link rel="icon" href="%sveltekit.assets%/favicon-96x96.png" type="image/png" sizes="96x96" />
+		<!-- Drawn in favicon.svg, which every icon here is rendered from: see brand/render.sh. -->
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<!-- Follows the in-app theme toggle rather than the OS setting, because the page does: it starts light unless dark
 		     mode was chosen. +layout.svelte updates it when the toggle changes. -->

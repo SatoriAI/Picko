@@ -1,0 +1,286 @@
+<!doctype html>
+<!--
+	The link preview (og:image) for the homepage, one per language: open with ?lang=pl or ?lang=en.
+	Rendered to static/og-pl.png and static/og-en.png by render.sh, which serves it over http so the fonts and the
+	words load. The words are the homepage hero's, read from messages/*.json.
+-->
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<!-- The same font files the site self-hosts, with their unicode ranges, so Polish letters come from latin-ext. -->
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/fraunces/index.css" />
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/fraunces/wght-italic.css" />
+		<link rel="stylesheet" href="../node_modules/@fontsource/caveat/600.css" />
+		<link rel="stylesheet" href="../node_modules/@fontsource-variable/outfit/index.css" />
+		<style>
+			* {
+				margin: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				position: relative;
+				background: #f6f0e4;
+				color: #2b2521;
+				font-family: 'Outfit Variable', sans-serif;
+			}
+
+			.text {
+				position: absolute;
+				left: 84px;
+				top: 92px;
+				width: 620px;
+			}
+
+			.kicker {
+				font-family: 'Caveat', cursive;
+				font-weight: 600;
+				font-size: 38px;
+				white-space: nowrap;
+				color: #24533f;
+				transform: rotate(-2deg);
+				transform-origin: left;
+				margin-bottom: 14px;
+			}
+
+			h1 {
+				font-family: 'Fraunces Variable', serif;
+				font-weight: 600;
+				font-size: 86px;
+				line-height: 1.02;
+				white-space: nowrap;
+				letter-spacing: -0.02em;
+			}
+
+			h1 em {
+				display: block;
+				font-weight: 500;
+				color: #b3262f;
+			}
+
+			.sign {
+				position: absolute;
+				left: 84px;
+				bottom: 78px;
+				display: flex;
+				align-items: baseline;
+				gap: 22px;
+			}
+
+			.wordmark {
+				font-family: 'Fraunces Variable', serif;
+				font-weight: 600;
+				font-size: 44px;
+				color: #b3262f;
+			}
+
+			.fine {
+				font-size: 24px;
+				color: rgb(43 37 33 / 0.65);
+			}
+
+			/* The pile of slips and the tag, as in the homepage hero. */
+			.pile {
+				position: absolute;
+				right: 64px;
+				top: 64px;
+				width: 400px;
+				height: 380px;
+			}
+
+			.slip {
+				position: absolute;
+				filter: drop-shadow(1px 2px 0 rgb(43 37 33 / 0.14));
+			}
+
+			.slip span {
+				display: block;
+				background: #fffdf7;
+				padding: 7px 28px 7px 18px;
+				font-family: 'Caveat', cursive;
+				font-weight: 600;
+				font-size: 34px;
+				line-height: 1;
+				white-space: nowrap;
+				clip-path: polygon(
+					0 0,
+					100% 0,
+					96% 18%,
+					100% 34%,
+					95% 52%,
+					99% 70%,
+					95% 86%,
+					100% 100%,
+					0 100%
+				);
+			}
+
+			.tag {
+				position: absolute;
+				left: 50%;
+				top: 40%;
+				translate: -50% -50%;
+				rotate: -4deg;
+				filter: drop-shadow(4px 5px 0 rgb(43 37 33 / 0.2));
+			}
+
+			.tag-card {
+				position: relative;
+				background: #e3c596;
+				padding: 20px 28px 20px 62px;
+				clip-path: polygon(13% 0, 100% 0, 100% 100%, 13% 100%, 0 50%);
+				white-space: nowrap;
+			}
+
+			.tag-card .hole {
+				position: absolute;
+				left: 24px;
+				top: 50%;
+				width: 17px;
+				height: 17px;
+				translate: 0 -50%;
+				border-radius: 50%;
+				background: #f6f0e4;
+				box-shadow: 0 0 0 2px rgb(43 37 33 / 0.2);
+			}
+
+			.tag .giver {
+				font-family: 'Caveat', cursive;
+				font-weight: 600;
+				font-size: 32px;
+				line-height: 1;
+			}
+
+			.tag .buys {
+				margin-top: 6px;
+				font-size: 13px;
+				font-weight: 600;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				opacity: 0.7;
+			}
+
+			.tag .receiver {
+				margin-top: 4px;
+				font-family: 'Caveat', cursive;
+				font-weight: 600;
+				font-size: 50px;
+				line-height: 1;
+				color: #b3262f;
+			}
+
+			/* A length of ribbon with a bow along the bottom, as between the homepage's sections. */
+			.ribbon {
+				position: absolute;
+				left: 84px;
+				right: 84px;
+				bottom: 36px;
+				display: flex;
+				align-items: center;
+				color: #b3262f;
+			}
+
+			.ribbon .band {
+				flex: 1;
+				height: 7px;
+				border-radius: 4px;
+				background: currentColor;
+				box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.3);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="text">
+			<p class="kicker" id="kicker"></p>
+			<h1><span id="start"></span> <em id="em"></em></h1>
+		</div>
+
+		<div class="pile">
+			<div class="slip" style="left: 0; top: 0; rotate: -8deg"><span id="n0"></span></div>
+			<div class="slip" style="left: 60%; top: 0; rotate: 6deg"><span id="n1"></span></div>
+			<div class="slip" style="left: -2%; top: 66%; rotate: 5deg"><span id="n2"></span></div>
+			<div class="slip" style="left: 62%; top: 64%; rotate: -7deg"><span id="n3"></span></div>
+			<div class="slip" style="left: 14%; top: 90%; rotate: 3deg"><span id="n4"></span></div>
+			<div class="slip" style="left: 56%; top: 92%; rotate: -3deg"><span id="n5"></span></div>
+			<div class="tag">
+				<div class="tag-card">
+					<span class="hole"></span>
+					<p class="giver" id="giver"></p>
+					<p class="buys" id="buys"></p>
+					<p class="receiver" id="receiver"></p>
+				</div>
+			</div>
+		</div>
+
+		<div class="sign">
+			<span class="wordmark">Picko</span>
+			<span class="fine" id="fine"></span>
+		</div>
+
+		<div class="ribbon">
+			<span class="band"></span>
+			<svg width="80" height="45" viewBox="0 0 64 36" fill="none" style="margin: 0 -2px">
+				<path
+					d="M32 14 C 22 0, 4 2, 8 14 C 4 26, 22 28, 32 14 Z M32 14 C 42 0, 60 2, 56 14 C 60 26, 42 28, 32 14 Z"
+					stroke="currentColor"
+					stroke-width="3.5"
+					stroke-linejoin="round"
+				/>
+				<path
+					d="M30 17 L 22 33 M34 17 L 42 33"
+					stroke="currentColor"
+					stroke-width="4"
+					stroke-linecap="round"
+				/>
+				<rect x="27" y="9" width="10" height="11" rx="3" fill="currentColor" />
+			</svg>
+			<span class="band"></span>
+		</div>
+
+		<script>
+			// The words come from the site's own messages, so the preview says what the homepage says. render.sh checks
+			// for data-ready="ready" before it keeps a screenshot: set only once the words are in and every font loaded.
+			(async () => {
+				const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'pl';
+				document.documentElement.lang = lang;
+				const m = await (await fetch(`../messages/${lang}.json`)).json();
+				const names = m.hero_demo_names.split(',');
+				const text = {
+					kicker: m.hero_kicker,
+					start: m.hero_title_start,
+					em: m.hero_title_em,
+					fine: m.hero_fine_print,
+					buys: m.hero_demo_buys_for,
+					giver: names[0],
+					receiver: names[2]
+				};
+				for (const [id, value] of Object.entries(text))
+					document.getElementById(id).textContent = value;
+				names
+					.slice(0, 6)
+					.forEach((name, i) => (document.getElementById(`n${i}`).textContent = name));
+
+				await document.fonts.ready;
+				const sample = lang === 'pl' ? 'ąćęłńóśźż' : 'Aa';
+				const fonts = [
+					'600 86px "Fraunces Variable"',
+					'italic 500 86px "Fraunces Variable"',
+					'600 38px Caveat',
+					'400 24px "Outfit Variable"'
+				];
+				// load() resolves with the faces it found; an empty list means none was declared or reachable, which check()
+				// would wrongly report as fine.
+				const faces = await Promise.all(fonts.map((f) => document.fonts.load(f, sample)));
+				const loaded = faces.every(
+					(found) => found.length > 0 && found.every((face) => face.status === 'loaded')
+				);
+				document.body.dataset.ready = loaded ? 'ready' : 'fonts-missing';
+			})().catch((err) => {
+				document.body.dataset.ready = `error: ${err}`;
+			});
+		</script>
+	</body>
+</html>
