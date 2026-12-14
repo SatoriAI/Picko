@@ -79,7 +79,8 @@
 							class="absolute top-1/2 left-5 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-paper ring-2 ring-ink/20 dark:bg-slate-900"
 						></span>
 						<p class="font-hand text-2xl leading-none whitespace-nowrap">{names[giver]}</p>
-						<p class="mt-1 text-[0.7rem] font-semibold tracking-[0.14em] uppercase opacity-70">
+						<!-- 80% is the least that keeps this small label at 4.5:1 on the darker dark-mode tag (70% gave 3.71). -->
+						<p class="mt-1 text-[0.7rem] font-semibold tracking-[0.14em] uppercase opacity-80">
 							{m.hero_demo_buys_for()}
 						</p>
 						<p
