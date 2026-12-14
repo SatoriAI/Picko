@@ -3,6 +3,7 @@
 	import { getLocale } from '$lib/paraglide/runtime';
 	import { formatDateLong } from '$lib/utils/date';
 	import { DEFAULT_CURRENCY } from '$lib/constants';
+	import Button from '../Button.svelte';
 	import Card from '../Card.svelte';
 	import Confetti from './Confetti.svelte';
 	import WishlistDisplay from './WishlistDisplay.svelte';
@@ -70,12 +71,12 @@
 </script>
 
 <div class="flex flex-col items-center">
-	<!-- Event name badge -->
-	<div
-		class="mb-6 rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+	<!-- The event's name, written on like the homepage's kicker. -->
+	<p
+		class="mb-12 -rotate-2 text-center font-hand text-2xl text-pine sm:text-3xl dark:text-emerald-400"
 	>
-		🎄 {eventName}
-	</div>
+		{eventName}
+	</p>
 
 	<!-- Main reveal area -->
 	<div class="relative w-full max-w-md">
@@ -84,87 +85,66 @@
 		{#if !isRevealed}
 			<!-- Pre-reveal: Gift box -->
 			<div class="flex flex-col items-center">
+				<!-- A box wrapped in cranberry paper and tied with kraft ribbon. -->
 				<div
-					class="gift-box mb-8 flex h-48 w-48 items-center justify-center rounded-3xl shadow-2xl {isShaking
+					class="gift-box relative mb-10 h-44 w-44 rounded-lg border-2 border-ink bg-cranberry shadow-[6px_6px_0_0_var(--color-ink)] dark:border-rose-300 dark:bg-rose-700 dark:shadow-[6px_6px_0_0_rgb(0_0_0/0.6)] {isShaking
 						? 'animate-shake'
 						: 'animate-float'}"
-					style="background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);"
+					aria-hidden="true"
 				>
-					<!-- Gift ribbon -->
-					<div class="relative">
-						<div
-							class="absolute left-1/2 top-1/2 h-48 w-4 -translate-x-1/2 -translate-y-1/2 bg-yellow-300 opacity-80"
-						></div>
-						<div
-							class="absolute left-1/2 top-1/2 h-4 w-48 -translate-x-1/2 -translate-y-1/2 bg-yellow-300 opacity-80"
-						></div>
-						<!-- Bow -->
-						<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl">
-							🎁
-						</div>
-					</div>
+					<span class="absolute inset-y-0 left-1/2 w-5 -translate-x-1/2 bg-[#e3c596]"></span>
+					<span class="absolute inset-x-0 top-1/2 h-5 -translate-y-1/2 bg-[#e3c596]"></span>
+					<!-- The bow: two loops and a knot, sitting on the lid. -->
+					<span
+						class="absolute -top-7 left-1/2 h-9 w-12 -translate-x-[95%] -rotate-12 rounded-[50%] border-[5px] border-[#e3c596]"
+					></span>
+					<span
+						class="absolute -top-7 left-1/2 h-9 w-12 -translate-x-[5%] rotate-12 rounded-[50%] border-[5px] border-[#e3c596]"
+					></span>
+					<span
+						class="absolute -top-2 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full bg-kraft ring-2 ring-ink/30"
+					></span>
 				</div>
 
 				<!-- Greeting -->
-				<h1 class="mb-3 text-center text-2xl font-bold text-slate-800 sm:text-3xl dark:text-white">
+				<h1
+					class="mb-3 text-center font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white"
+				>
 					{m.join_greeting({ name: giverName })}
 				</h1>
-				<p class="mb-8 text-center text-slate-500 dark:text-slate-400">
+				<p class="mb-8 text-center text-ink/70 dark:text-slate-400">
 					{m.join_ready_question()}
 				</p>
 
-				<!-- Reveal button -->
-				<button
-					onclick={handleReveal}
-					disabled={isShaking}
-					class="group relative cursor-pointer overflow-hidden rounded-2xl px-8 py-4 text-lg font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl disabled:cursor-wait"
-					style="background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);"
-				>
-					<span class="relative z-10 flex items-center gap-2">
-						<span class="text-2xl">✨</span>
-						{m.join_reveal_button()}
-						<span class="text-2xl">✨</span>
-					</span>
-					<div
-						class="absolute inset-0 -translate-x-full bg-white/20 transition-transform group-hover:translate-x-full"
-					></div>
-				</button>
+				<Button size="lg" block={false} onclick={handleReveal} disabled={isShaking}>
+					{m.join_reveal_button()}
+				</Button>
 			</div>
 		{:else}
 			<!-- Post-reveal: Show assignment -->
 			<div class="flex flex-col items-center">
-				<!-- Success icon -->
-				<div
-					class="mb-6 flex h-20 w-20 animate-bounce-in items-center justify-center rounded-full text-5xl shadow-lg"
-					style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);"
-				>
-					🎉
-				</div>
-
 				<!-- The big reveal card -->
 				<Card class="w-full animate-scale-in p-8 text-center">
-					<p class="mb-2 text-sm uppercase tracking-wide text-slate-500 dark:text-slate-400">
+					<p class="mb-2 text-sm tracking-wide text-ink/60 uppercase dark:text-slate-400">
 						{m.join_you_are_gifting()}
 					</p>
 					<h2
-						class="mb-4 bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl"
+						class="mb-4 font-hand text-5xl leading-tight font-semibold break-words text-cranberry sm:text-6xl dark:text-rose-400"
 					>
 						{receiverName}
 					</h2>
 
 					<!-- Divider -->
 					<div class="my-6 flex items-center gap-4">
-						<div class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></div>
-						<span class="text-2xl">🎁</span>
-						<div class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></div>
+						<div
+							class="h-px flex-1 border-t-2 border-dashed border-ink/15 dark:border-slate-700"
+						></div>
 					</div>
 
 					<!-- Event details -->
 					<div class="space-y-3 text-sm">
 						{#if eventDate}
-							<div
-								class="flex items-center justify-center gap-2 text-slate-600 dark:text-slate-300"
-							>
+							<div class="flex items-center justify-center gap-2 text-ink/75 dark:text-slate-300">
 								<span>📅</span>
 								<span>
 									{m.join_event_date()}:
@@ -173,9 +153,7 @@
 							</div>
 						{/if}
 						{#if maxAmount}
-							<div
-								class="flex items-center justify-center gap-2 text-slate-600 dark:text-slate-300"
-							>
+							<div class="flex items-center justify-center gap-2 text-ink/75 dark:text-slate-300">
 								<span>💰</span>
 								<span>
 									{m.join_budget()}:
@@ -194,10 +172,8 @@
 				</Card>
 
 				<!-- Secret reminder -->
-				<p
-					class="mt-6 flex items-center gap-2 text-center text-sm text-slate-500 dark:text-slate-400"
-				>
-					<span>🤫</span>
+				<p class="mt-6 flex items-center gap-2 text-center text-sm text-ink/60 dark:text-slate-400">
+					<span aria-hidden="true">🤫</span>
 					{m.join_keep_secret()}
 				</p>
 			</div>
@@ -219,6 +195,13 @@
 
 	.animate-float {
 		animation: float 3s ease-in-out infinite;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.animate-float,
+		.animate-shake {
+			animation: none;
+		}
 	}
 
 	/* Shake animation */
@@ -244,25 +227,6 @@
 
 	.animate-shake {
 		animation: shake 0.8s ease-in-out;
-	}
-
-	/* Bounce in for the success icon */
-	@keyframes bounce-in {
-		0% {
-			transform: scale(0);
-			opacity: 0;
-		}
-		50% {
-			transform: scale(1.2);
-		}
-		100% {
-			transform: scale(1);
-			opacity: 1;
-		}
-	}
-
-	.animate-bounce-in {
-		animation: bounce-in 0.5s ease-out forwards;
 	}
 
 	/* Scale in for the card */

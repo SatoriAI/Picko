@@ -4,12 +4,12 @@
 </script>
 
 <footer
-	class="border-t border-slate-900/5 bg-white/50 px-4 py-8 backdrop-blur-sm transition-colors dark:border-slate-700/50 dark:bg-slate-800/50 sm:px-6"
+	class="border-t-2 border-dashed border-ink/15 px-4 py-8 transition-colors sm:px-6 dark:border-slate-700"
 >
 	<div
 		class="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left"
 	>
-		<p class="text-sm text-slate-500">
+		<p class="text-sm text-ink/60 dark:text-slate-400">
 			{m.footer_copyright({ year: String(new Date().getFullYear()), name: 'Dawid Hanrahan' })}
 		</p>
 		<div class="flex items-center gap-5">
@@ -17,7 +17,7 @@
 				href="https://dawidhanrahan.com"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="text-sm font-medium text-slate-500 transition-colors hover:text-rose-500 dark:text-slate-400"
+				class="text-sm font-medium text-ink/60 transition-colors hover:text-cranberry dark:text-slate-400"
 			>
 				dawidhanrahan.com
 			</a>
@@ -25,7 +25,7 @@
 				href="https://github.com/dawidhanrahan"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="text-slate-500 transition-colors hover:text-rose-500 dark:text-slate-400"
+				class="text-ink/60 transition-colors hover:text-cranberry dark:text-slate-400"
 				aria-label="GitHub"
 			>
 				<GitHubIcon />

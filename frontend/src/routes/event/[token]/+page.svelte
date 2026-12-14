@@ -56,7 +56,7 @@
 	<!-- Page Title -->
 	<section class="py-6 sm:py-8">
 		<div class="mx-auto max-w-3xl">
-			<h1 class="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl dark:text-white">
+			<h1 class="font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
 				{m.admin_event_dashboard()}
 			</h1>
 		</div>
@@ -66,11 +66,10 @@
 		{#if justCreated}
 			<!-- The organizer's first job is sending the invite, so the link to send comes first, ahead of joining. -->
 			<Card class="p-6 text-center">
-				<div class="mb-3 text-4xl" aria-hidden="true">🎉</div>
-				<h2 class="mb-2 text-xl font-semibold text-slate-800 dark:text-white">
+				<h2 class="mb-2 font-display text-2xl font-semibold text-ink dark:text-white">
 					{m.created_title()}
 				</h2>
-				<p class="mb-5 text-slate-600 dark:text-slate-300">{m.created_desc()}</p>
+				<p class="mb-5 text-ink/75 dark:text-slate-300">{m.created_desc()}</p>
 				<div class="flex flex-col gap-2 sm:flex-row">
 					<CopyButton
 						text={registrationUrl}
@@ -80,52 +79,58 @@
 					/>
 					<ShareButton url={registrationUrl} title={event.name} />
 				</div>
-				<p class="mt-5 text-sm text-slate-600 dark:text-slate-300">
+				<p class="mt-5 text-sm text-ink/75 dark:text-slate-300">
 					{m.created_join_hint()}
 					<a
 						href={resolve(`/register/${event.registrationToken}`)}
-						class="font-semibold text-rose-600 underline-offset-2 hover:underline dark:text-rose-400"
+						class="font-semibold text-cranberry underline decoration-wavy decoration-1 underline-offset-4 hover:decoration-2 dark:text-rose-400"
 					>
 						{m.created_join_button()}
 					</a>
 				</p>
-				<p class="mt-2 text-sm text-slate-500 dark:text-slate-400">{m.created_bookmark_hint()}</p>
+				<p class="mt-2 text-sm text-ink/60 dark:text-slate-400">{m.created_bookmark_hint()}</p>
 			</Card>
 		{/if}
 
 		<!-- STEP 1: Event Summary Card -->
 		<Card class="p-6">
-			<h2 class="mb-5 flex items-center gap-3 text-lg font-semibold text-slate-800 dark:text-white">
-				<StepBadge step={1} color="emerald" />
+			<h2
+				class="mb-5 flex items-baseline gap-3 font-display text-xl font-semibold text-ink dark:text-white"
+			>
+				<StepBadge step={1} />
 				{m.admin_event_summary()}
 			</h2>
 
 			<div class="space-y-4">
 				<div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-					<span class="text-2xl font-bold text-slate-800 dark:text-white">
+					<span class="font-hand text-4xl text-pine dark:text-emerald-400">
 						{event.name}
 					</span>
 				</div>
 
 				<div class="grid gap-4 sm:grid-cols-2">
-					<div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-700/50">
+					<div
+						class="rounded-xl border border-ink/10 bg-paper p-4 dark:border-slate-700 dark:bg-slate-700/50"
+					>
 						<span
-							class="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400"
+							class="mb-1 block text-xs font-medium uppercase tracking-wide text-ink/60 dark:text-slate-400"
 						>
 							{m.admin_max_amount_label()}
 						</span>
-						<span class="text-xl font-semibold text-slate-800 dark:text-white">
+						<span class="font-display text-xl font-semibold text-ink dark:text-white">
 							{event.maxAmount ?? '—'}
 							{event.maxAmount ? (event.currency ?? DEFAULT_CURRENCY) : ''}
 						</span>
 					</div>
-					<div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-700/50">
+					<div
+						class="rounded-xl border border-ink/10 bg-paper p-4 dark:border-slate-700 dark:bg-slate-700/50"
+					>
 						<span
-							class="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400"
+							class="mb-1 block text-xs font-medium uppercase tracking-wide text-ink/60 dark:text-slate-400"
 						>
 							{m.admin_date_label()}
 						</span>
-						<span class="text-xl font-semibold text-slate-800 dark:text-white">
+						<span class="font-display text-xl font-semibold text-ink dark:text-white">
 							{formatDateLong(event.date, getLocale(), { empty: m.admin_date_not_set() })}
 						</span>
 					</div>
@@ -133,13 +138,11 @@
 
 				<!-- Status indicator -->
 				{#if event.isDrawComplete}
-					<div class="flex items-center gap-2 rounded-lg bg-emerald-50 p-3 dark:bg-emerald-500/10">
-						<span
-							class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white"
-						>
+					<div class="flex items-center gap-2 rounded-lg bg-pine/10 p-3 dark:bg-emerald-500/10">
+						<span class="flex h-6 w-6 items-center justify-center rounded-full bg-pine text-white">
 							<CheckIcon class="h-4 w-4" />
 						</span>
-						<span class="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+						<span class="text-sm font-medium text-pine dark:text-emerald-400">
 							{m.admin_draw_auto_complete()}
 						</span>
 					</div>
@@ -151,12 +154,12 @@
 			<!-- STEP 2: Share Registration Link (before deadline) -->
 			<Card class="p-6">
 				<h2
-					class="mb-2 flex items-center gap-3 text-lg font-semibold text-slate-800 dark:text-white"
+					class="mb-2 flex items-baseline gap-3 font-display text-xl font-semibold text-ink dark:text-white"
 				>
-					<StepBadge step={2} color="amber" />
+					<StepBadge step={2} />
 					{m.share_link_title()}
 				</h2>
-				<p class="mb-5 text-sm text-slate-500 dark:text-slate-400">
+				<p class="mb-5 text-sm text-ink/60 dark:text-slate-400">
 					{m.share_link_desc()}
 				</p>
 
@@ -181,20 +184,19 @@
 				<CountdownTimer
 					deadline={event.registrationDeadline}
 					onComplete={handleCountdownComplete}
-					variant="gradient"
+					variant="panel"
 				/>
-				<p class="mt-4 text-center text-sm text-slate-500 dark:text-slate-400">
+				<p class="mt-4 text-center text-sm text-ink/60 dark:text-slate-400">
 					{m.draw_at_deadline()}
 				</p>
 			</Card>
 		{:else if !event.isDrawComplete}
 			<!-- Waiting for draw (deadline passed but not enough participants) -->
 			<Card class="p-6 text-center">
-				<div class="mb-4 text-5xl">😢</div>
-				<h2 class="mb-2 text-xl font-semibold text-slate-800 dark:text-white">
+				<h2 class="mb-2 font-display text-xl font-semibold text-ink dark:text-white">
 					{m.not_enough_participants_title()}
 				</h2>
-				<p class="text-slate-500 dark:text-slate-400">
+				<p class="text-ink/60 dark:text-slate-400">
 					{m.not_enough_participants_desc()}
 				</p>
 			</Card>
@@ -204,17 +206,19 @@
 		{#if event.participants.length > 0}
 			<Card class="p-6">
 				<h2
-					class="mb-4 flex items-center gap-3 text-lg font-semibold text-slate-800 dark:text-white"
+					class="mb-4 flex items-baseline gap-3 font-display text-xl font-semibold text-ink dark:text-white"
 				>
-					<StepBadge step={!deadlinePassed || !event.isDrawComplete ? 3 : 2} color="rose" />
+					<StepBadge step={!deadlinePassed || !event.isDrawComplete ? 3 : 2} />
 					{m.registered_participants()}
 				</h2>
 
 				<div class="space-y-3">
 					{#each event.participants as participant (participant.id)}
-						<div class="rounded-lg bg-slate-50 p-4 dark:bg-slate-700/50">
+						<div
+							class="rounded-lg border border-ink/10 bg-paper p-4 dark:border-slate-700 dark:bg-slate-700/50"
+						>
 							<div class="flex items-center justify-between">
-								<span class="font-medium text-slate-800 dark:text-white">
+								<span class="font-hand text-2xl leading-none text-ink dark:text-white">
 									{participant.name}
 								</span>
 								<Chip>

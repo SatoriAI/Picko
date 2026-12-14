@@ -12,6 +12,7 @@
 		SeoHead,
 		GuideCards,
 		NameSlips,
+		Card,
 		Input,
 		Select,
 		FormLabel,
@@ -175,7 +176,7 @@
 			</p>
 			<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
 				<div class="sm:w-auto">
-					<Button variant="ink" size="lg" onclick={startCreating}>{m.hero_cta()}</Button>
+					<Button size="lg" onclick={startCreating}>{m.hero_cta()}</Button>
 				</div>
 				<p class="max-w-56 text-sm leading-snug text-ink/60 dark:text-slate-400">
 					{m.hero_fine_print()}
@@ -219,9 +220,7 @@
 					class="absolute -top-6 left-1/2 h-10 w-0.5 -translate-x-1/2 bg-kraft"
 					aria-hidden="true"
 				></span>
-				<div
-					class="relative rounded-2xl border-2 border-ink/80 bg-[#fffdf7] p-6 pt-10 shadow-[6px_6px_0_0_rgb(43_37_33/0.12)] sm:p-8 sm:pt-12 dark:border-slate-600 dark:bg-slate-800"
-				>
+				<Card class="relative pt-10 sm:pt-12">
 					<span
 						class="absolute top-3 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-ink/70 bg-paper dark:border-slate-500 dark:bg-slate-900"
 						aria-hidden="true"
@@ -305,11 +304,11 @@
 							{/if}
 						</div>
 
-						<Button type="submit" variant="ink" disabled={isSubmitting}>
+						<Button type="submit" disabled={isSubmitting}>
 							{isSubmitting ? m.creating() : m.button_create()}
 						</Button>
 					</form>
-				</div>
+				</Card>
 			</div>
 		</div>
 	</section>

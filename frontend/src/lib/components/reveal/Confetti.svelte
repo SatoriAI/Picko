@@ -6,7 +6,8 @@
 
 	let { show, pieceCount = 50 }: Props = $props();
 
-	const COLORS = ['#f97316', '#ec4899', '#eab308', '#22c55e', '#3b82f6', '#a855f7'];
+	// The wrapping-paper palette: cranberry, pine, kraft, a lighter green, ink, and a gold for the ribbon.
+	const COLORS = ['#b3262f', '#24533f', '#c49a5e', '#4f8a6b', '#2b2521', '#e0b44c'];
 
 	let pieces = $state<Array<{ id: number; x: number; color: string; delay: number }>>([]);
 

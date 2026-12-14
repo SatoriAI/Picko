@@ -12,7 +12,7 @@ export { default as Select } from './Select.svelte';
 export { default as FormLabel } from './FormLabel.svelte';
 export { default as FormError } from './FormError.svelte';
 export { default as Button } from './Button.svelte';
-export { default as IconButton } from './IconButton.svelte';
+export { getButtonClasses } from './buttonClasses';
 
 // UI components
 export { default as StepBadge } from './StepBadge.svelte';

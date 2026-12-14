@@ -31,18 +31,16 @@
 
 {#if items.length > 0}
 	{#if variant === 'default'}
-		<div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-700/50">
+		<div class="rounded-xl bg-paper p-4 dark:bg-slate-700/50">
 			{#if showLabel}
-				<p
-					class="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400"
-				>
+				<p class="mb-2 text-xs font-medium uppercase tracking-wide text-ink/60 dark:text-slate-400">
 					{displayLabel}
 				</p>
 			{/if}
 			<div class="flex flex-wrap justify-center gap-2">
 				{#each items as wish (wish)}
 					<span
-						class="rounded-full bg-white px-3 py-1 text-sm text-slate-700 shadow-sm dark:bg-slate-600 dark:text-slate-200"
+						class="rounded-full border border-ink/15 bg-card px-3 py-1 text-sm text-ink dark:border-slate-500 dark:bg-slate-600 dark:text-slate-200"
 					>
 						🎁 {wish}
 					</span>
@@ -53,16 +51,14 @@
 		<!-- Compact variant: no wrapper, smaller chips -->
 		<div>
 			{#if showLabel}
-				<span
-					class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400"
-				>
+				<span class="text-xs font-medium uppercase tracking-wide text-ink/60 dark:text-slate-400">
 					{displayLabel}:
 				</span>
 			{/if}
 			<div class="mt-1 flex flex-wrap gap-1">
 				{#each items as wish (wish)}
 					<span
-						class="rounded-full bg-white px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-600 dark:text-slate-300"
+						class="rounded-full border border-ink/15 bg-card px-2 py-0.5 text-xs text-ink/80 dark:border-slate-500 dark:bg-slate-600 dark:text-slate-300"
 					>
 						🎁 {wish}
 					</span>

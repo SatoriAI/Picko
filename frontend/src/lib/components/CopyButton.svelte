@@ -67,13 +67,13 @@
 </script>
 
 <div class="flex flex-col gap-2 {className}">
-	<!-- The green confirmation is drawn on the outline style; on the gradient the label and icon say it. -->
+	<!-- The green confirmation is drawn on the outline style; on the stamp the label and icon say it. -->
 	<Button
 		{variant}
 		{size}
 		onclick={handleCopy}
 		class={copied.active && variant === 'outline'
-			? 'border-emerald-500 bg-emerald-500/10 text-emerald-600'
+			? 'border-pine bg-pine/10 text-pine dark:border-emerald-400 dark:text-emerald-400'
 			: ''}
 	>
 		{#if copied.active}

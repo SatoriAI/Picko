@@ -41,7 +41,7 @@
 		{id}
 		bind:value
 		aria-label={ariaLabel}
-		class="w-full cursor-pointer rounded-xl border-[1.5px] py-3 pl-3 pr-9 text-base font-medium transition-all focus:border-rose-500 focus:ring-[3px] focus:ring-rose-500/10 focus:outline-none border-slate-200 bg-slate-50 text-slate-800 focus:bg-white dark:border-slate-600 dark:bg-slate-700/50 dark:text-white dark:focus:bg-slate-700 {selectOnlyClasses}"
+		class="w-full cursor-pointer rounded-xl border-[1.5px] py-3 pl-3 pr-9 text-base font-medium transition-all focus:border-cranberry focus:ring-[3px] focus:ring-cranberry/15 focus:outline-none border-ink/20 bg-white text-ink dark:border-slate-600 dark:bg-slate-700/50 dark:text-white dark:focus:bg-slate-700 {selectOnlyClasses}"
 	>
 		{#each options as option (option.value)}
 			<option value={option.value}>{option.label}</option>
