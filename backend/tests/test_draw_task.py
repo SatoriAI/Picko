@@ -86,3 +86,11 @@ def test_the_draw_task_does_not_retry_a_finished_outcome(monkeypatch, status):
 
     assert result.successful()
     assert runs == [7]
+
+
+def test_the_api_keeps_no_broker_connection_open_between_draws():
+    # An open pooled connection exchanges keepalives with Redis, which Railway counts as activity, so the API could
+    # never sleep after its first draw. Checked against a real Redis when this was set; CI has no Redis to repeat it.
+    from source.celery_app import celery_app
+
+    assert celery_app.conf.broker_pool_limit == 0
